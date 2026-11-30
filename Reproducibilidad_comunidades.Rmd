@@ -311,6 +311,73 @@ class: inverse, center, middle
 
 ---
 
+## Desafío
+
+.center[.content-box-purple[
+El **código y los datos** deben estar **disponibles** y **documentados**, para que cualquier persona (incluido tu "yo" del futuro) pueda **reproducir el resultado**.
+]]
+
+```{r, echo=FALSE, out.width='42%', fig.align='center'}
+knitr::include_graphics("figures/operncode.jpg")
+```
+
+.left[.footnote[.black[
+Imagen tomada de: [The Turing Way Community, & Scriberia (2020)](https://zenodo.org/records/4323154)
+]]]
+
+---
+
+## Código abierto: el análisis completo, no solo la figura final
+
+Son los **scripts, programas o fragmentos de instrucciones** (R, Python, Bash, entre otros) que permiten *analizar, visualizar y procesar datos biológicos.*
+
+.pull-left[
+**¿Qué compartir?**
+
+- Todos los pasos: desde **filtrar y transformar** los datos crudos hasta **crear cada figura**.
+- **Métodos completos**: versiones de software, parámetros y semillas aleatorias (`set.seed()`).
+- Un **README** que explique en qué orden ejecutarlo.
+- Una **licencia clara** (p. ej. MIT) para que otros puedan reutilizarlo.
+
+**¿Dónde?** GitHub, GitLab o Zenodo (con DOI).
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/map_frosting.png")
+```
+]
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/allison-horst) 
+]]]
+
+---
+
+## Datos abiertos (cuando es ético y legal)
+
+.pull-left[
+Como científico puedes **generar datos** (experimentos, muestreos, curación) o **analizar datos de terceros**. Según su nivel de procesamiento:
+
+- **Primarios:** recolectados pero sin procesar (lecturas de secuenciación, notas de campo) `r fontawesome::fa("arrow-right")` repositorios públicos como **GEO, SRA, Zenodo o Dryad**.
+- **Procesados:** digitalizados, limpiados y validados `r fontawesome::fa("arrow-right")` acompañados del **código que los generó**.
+- **Analizados:** modelos, gráficos o tablas que sustentan tus conclusiones `r fontawesome::fa("arrow-right")` en el artículo o como **material suplementario**.
+
+Con **metadatos** y una **licencia** (p. ej. CC-BY). Si son datos sensibles (p. ej. de pacientes), usa **acceso controlado**.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/tidydata_7.jpg")
+```
+]
+
+.left[.footnote[.black[
+Basado en [Heladia Salgado](https://lcg-cursos.github.io/material/introbioinfo/L2-buenas-practicas.html#22) y [Gestión de datos de investigación](https://biblioguias.cepal.org/gestion-de-datos-de-investigacion/tipos-datos). Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
+]]]
+
+---
+
 ## Ser transparente es mostrar **cómo** llegamos al resultado
 
 .pull-left[
