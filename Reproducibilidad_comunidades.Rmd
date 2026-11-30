@@ -242,11 +242,52 @@ Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
 **Reproducible**: con **mis datos y mi código**, otra persona obtiene **los mismos resultados**.
 
 Es el **primer escalón**: si no es reproducible, difícilmente será replicable.
+
+**¿Quién necesita reproducir tu trabajo?**
+
+Otras instituciones · colaboradores · <span style="visibility:hidden;">**nosotros mismos**</span>
 ]
 
 .pull-right[
 ```{r, echo=FALSE, out.width='80%', fig.align='center'}
 knitr::include_graphics("figures/Reproduciblereasearrch.png")
+```
+]
+
+.left[.footnote[.black[
+Definiciones de [The Turing Way](https://book.the-turing-way.org/reproducible-research/overview/overview-definitions)
+]]]
+
+---
+count: false
+
+## Reproducible, replicable, robusto y generalizable
+
+.pull-left[
+<table style="width:100%; text-align:center; font-size:0.9em;">
+  <tr><th></th><th>Mismos datos</th><th>Datos diferentes</th></tr>
+  <tr><th>Mismo análisis</th>
+      <td style="background:#d9f2e6;"><b>Reproducible</b></td>
+      <td style="background:#d6ecf7;"><b>Replicable</b></td></tr>
+  <tr><th>Análisis diferente</th>
+      <td style="background:#fde9d4;"><b>Robusto</b></td>
+      <td style="background:#e6e6e6;"><b>Generalizable</b></td></tr>
+</table>
+
+<br>
+
+**Reproducible**: con **mis datos y mi código**, otra persona obtiene **los mismos resultados**.
+
+Es el **primer escalón**: si no es reproducible, difícilmente será replicable.
+
+**¿Quién necesita reproducir tu trabajo?**
+
+Otras instituciones · colaboradores · **nosotros mismos**
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='80%', fig.align='center'}
+knitr::include_graphics("figures/codigo_3_anios.png")
 ```
 ]
 
