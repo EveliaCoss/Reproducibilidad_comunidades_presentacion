@@ -965,45 +965,6 @@ knitr::include_graphics("figures/chibi_reading.png")
 
 ---
 
-class: inverse, center, middle
-
-`r fontawesome::fa("earth-americas", height = "3em")`
-
-# LatinR
-### Conferencia Latinoamericana sobre Uso de R en Investigación + Desarrollo
-
----
-
-## LatinR: R hecho en Latinoamérica
-
-.pull-left[
-- Nace en **2018 en Buenos Aires**, Argentina; en **2019 se realizó en Santiago de Chile**.
-- Charlas, pósters, **tutoriales** y el hackatón **HackeaR**.
-- Se presenta en **español, portugués e inglés**.
-- Propuestas evaluadas por **revisión por pares** (vía OpenReview).
-- **2026**: 9.ª edición en la **Universidad de Antioquia, Medellín**, Colombia (11–13 de noviembre).
-]
-
-.pull-right[
-.content-box-blue[
-Un espacio para **mostrar tu trabajo**, aprender de la región y encontrar colaboradores **en tu idioma**.
-]
-
-<br>
-
-.center[
-[`r fontawesome::fa("globe", height = "2em")`](https://latinr.org/) [`r fontawesome::fa("github", height = "2em")`](https://github.com/LatinR)
-
-**latinr.org**
-]
-]
-
-.left[.footnote[.black[
-Ojo: el sitio oficial es **latinr.org** (latin-r.com *no* es oficial).
-]]]
-
----
-
 class: center, middle
 
 `r fontawesome::fa("plane-arrival", height = "3em")`
