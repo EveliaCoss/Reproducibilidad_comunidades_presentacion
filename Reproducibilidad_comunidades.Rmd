@@ -201,6 +201,10 @@ En 2016, *Nature* encuestó a **1,576 investigadores**:
 - **52%** opinó que existe una *crisis significativa*.
 
 Entre las causas mencionadas: presión por publicar, reporte selectivo, **métodos y código no disponibles**.
+
+.content-box-purple[
+Si nadie (ni tú) puede repetir tu análisis, **¿cómo sabemos que es correcto?**
+]
 ]
 
 .pull-right[
@@ -208,15 +212,14 @@ Entre las causas mencionadas: presión por publicar, reporte selectivo, **métod
 La ciencia avanza cuando **otras personas pueden verificar, reutilizar y construir** sobre nuestro trabajo.
 ]
 
-<br>
-
-.content-box-purple[
-Si nadie (ni tú) puede repetir tu análisis, **¿cómo sabemos que es correcto?**
-]
+```{r, echo=FALSE, out.width='90%', fig.align='center'}
+knitr::include_graphics("figures/reproducibility_court.png")
+```
 ]
 
 .left[.footnote[.black[
-Baker, M. (2016). [1,500 scientists lift the lid on reproducibility](https://www.nature.com/articles/533452a). *Nature*, 533, 452–454.
+Baker, M. (2016). [1,500 scientists lift the lid on reproducibility](https://www.nature.com/articles/533452a). *Nature*, 533, 452–454.<br>
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
 ]]]
 
 ---
