@@ -181,27 +181,6 @@ Coordinadora y fundadora de los *VieRnes de Bioinformática en el LIIGH*
 
 ---
 
-## Hoy vamos a platicar de ...
-
-.pull-left[
-1. **¿Por qué hablar de reproducibilidad?**
-2. **Transparencia** y ciencia abierta
-3. **Buenas prácticas** de documentación
-4. **Comunidades** que nos enseñan a hacerlo
-5. **LatinR** y ... ¡**useR! 2027 llega a Chile**! `r fontawesome::fa("plane-arrival")`
-]
-
-.pull-right[
-```{r, echo=FALSE, out.width='100%', fig.align='center'}
-knitr::include_graphics("figures/operncode.jpg")
-```
-]
-
-.left[.footnote[.black[
-Imagen: Scriberia para [The Turing Way](https://book.the-turing-way.org/) (CC-BY 4.0)
-]]]
-
----
 
 class: inverse, center, middle
 
