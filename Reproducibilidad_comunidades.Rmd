@@ -2,7 +2,7 @@
 title: "Comunidades que transforman la ciencia"
 subtitle: "Hacia una ciencia reproducible, transparente y bien documentada"
 author: "Dra. Evelia Coss"
-date: "2026"
+date: "15/diciembre/2026"
 output:
   xaringan::moon_reader:
     css: 
