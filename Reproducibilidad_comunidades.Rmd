@@ -616,7 +616,7 @@ class: inverse, center, middle
 ]
 
 .pull-right[
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2em 1em; align-items:center; justify-items:center; margin-top:.5em;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2em 1em; align-items:center; justify-items:center; margin-top:85px;">
   <img src="figures/carpentries-logo.svg" style="width:95%;" alt="The Carpentries">
   <img src="figures/nf-core-logo.png" style="width:80%;" alt="nf-core">
   <img src="figures/rladiesplus_logo_horizontal.svg" style="width:85%;" alt="R-Ladies+">
