@@ -781,6 +781,57 @@ Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling o
 
 ---
 
+## Tolerancia inmunológica en el lupus
+
+.content-box-purple[
+**Pregunta del estudio:** ¿está alterada la capacidad **tolerogénica** (antiinflamatoria) de las células dendríticas en mujeres con lupus?
+]
+
+<style>
+.dif { display:grid; grid-template-columns: 1fr 1.1fr 1fr; grid-template-rows: 1fr 1fr; align-items:center; font-size:0.7em; }
+.dif .mono { grid-row: 1 / span 2; grid-column: 1; }
+.dif .cel { text-align:center; }
+.dif img { width:62%; }
+.dif .flecha { text-align:center; line-height:1.1; }
+.dif .flecha b { font-size:2em; color:#3D3F8F; }
+.dif .nombre { display:inline-block; background:#DFE2FB; border-radius:6px; padding:.1em .5em; font-weight:700; }
+.dif .rosa { background:#E9A6C4; } .dif .amarilla { background:#F2D77A; }
+.cifras { display:grid; grid-template-columns: repeat(3, 1fr); gap:.4em; }
+.cifra { background:#DFE2FB; border-radius:14px; padding:.35em .2em; text-align:center; }
+.cifra .n { display:block; font-size:2em; font-weight:800; color:#3D3F8F; line-height:1.1; }
+.cifra .t { font-size:.55em; line-height:1.2; display:block; }
+.cifra.destacada { background:#FCF5D9; border:3px solid #F2D77A; }
+</style>
+
+.pull-left[
+<div class="dif">
+  <div class="cel mono"><img src="figures/cel_monocito.png" alt="Monocito"><br><span class="nombre">Monocito</span></div>
+  <div class="flecha">GM-CSF + IL-4<br><b>→</b></div>
+  <div class="cel"><img src="figures/cel_modc.png" alt="moDC"><br><span class="nombre rosa">moDC</span></div>
+  <div class="flecha">GM-CSF + IL-4<br>+ IL-10<br><b>→</b></div>
+  <div class="cel"><img src="figures/cel_toldc.png" alt="tolDC"><br><span class="nombre amarilla">tolDC</span></div>
+</div>
+
+<div style="text-align:center; font-size:0.65em; margin-top:.4em;"><b>moDC:</b> dendrítica derivada de monocito · <b>tolDC:</b> dendrítica tolerogénica</div>
+]
+
+.pull-right[
+<div class="cifras" style="margin-top:1.2em;">
+  <div class="cifra"><span class="n">33</span><span class="t">mujeres mexicanas<br>10 controles · 23 con lupus</span></div>
+  <div class="cifra"><span class="n">99</span><span class="t">transcriptomas<br>de RNA-seq</span></div>
+  <div class="cifra"><span class="n">3</span><span class="t">tipos celulares<br>monocito · moDC · tolDC</span></div>
+  <div class="cifra"><span class="n">94</span><span class="t">genes diferencialmente<br>expresados en lupus</span></div>
+  <div class="cifra"><span class="n">32</span><span class="t">genes estimulados<br>por interferón (ISG)</span></div>
+  <div class="cifra destacada"><span class="n">7</span><span class="t">lecciones que reproducen<br>las figuras del artículo</span></div>
+</div>
+]
+
+.left[.footnote[.black[
+Datos del artículo [Hernández-Ledesma, Coss-Navarrete *et al.* (2026) *Front. Immunol.* 17:1771959](https://doi.org/10.3389/fimmu.2026.1771959)
+]]]
+
+---
+
 ## Lo que vimos hoy, aplicado en **GeneExprLupusMx**
 
 .pull-left[
@@ -803,7 +854,7 @@ Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling o
 
 ---
 
-## GeneExprLupusMx en una imagen
+## Un estudio real, completo y listo para enseñar
 
 ```{r, echo=FALSE, out.height='500px', fig.align='center'}
 knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")

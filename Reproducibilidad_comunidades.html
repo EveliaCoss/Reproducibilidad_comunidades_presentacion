@@ -2200,7 +2200,7 @@ background-color: inherit;
   })
 })()
 </script>
-    <script type="application/json" id="xaringanExtra-editable-docid">{"id":"x6788d9170c24529a852e0133672e787","expires":1}</script>
+    <script type="application/json" id="xaringanExtra-editable-docid">{"id":"x9fb6f155ea34116b3ff62b9ed308a0f","expires":1}</script>
     <script>(function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}g.himalaya = f()}})(function(){var define,module,exports;return (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){
 'use strict';
 
@@ -5249,6 +5249,57 @@ Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling o
 
 ---
 
+## Tolerancia inmunológica en el lupus
+
+.content-box-purple[
+**Pregunta del estudio:** ¿está alterada la capacidad **tolerogénica** (antiinflamatoria) de las células dendríticas en mujeres con lupus?
+]
+
+&lt;style&gt;
+.dif { display:grid; grid-template-columns: 1fr 1.1fr 1fr; grid-template-rows: 1fr 1fr; align-items:center; font-size:0.7em; }
+.dif .mono { grid-row: 1 / span 2; grid-column: 1; }
+.dif .cel { text-align:center; }
+.dif img { width:62%; }
+.dif .flecha { text-align:center; line-height:1.1; }
+.dif .flecha b { font-size:2em; color:#3D3F8F; }
+.dif .nombre { display:inline-block; background:#DFE2FB; border-radius:6px; padding:.1em .5em; font-weight:700; }
+.dif .rosa { background:#E9A6C4; } .dif .amarilla { background:#F2D77A; }
+.cifras { display:grid; grid-template-columns: repeat(3, 1fr); gap:.4em; }
+.cifra { background:#DFE2FB; border-radius:14px; padding:.35em .2em; text-align:center; }
+.cifra .n { display:block; font-size:2em; font-weight:800; color:#3D3F8F; line-height:1.1; }
+.cifra .t { font-size:.55em; line-height:1.2; display:block; }
+.cifra.destacada { background:#FCF5D9; border:3px solid #F2D77A; }
+&lt;/style&gt;
+
+.pull-left[
+&lt;div class=&quot;dif&quot;&gt;
+  &lt;div class=&quot;cel mono&quot;&gt;&lt;img src=&quot;figures/cel_monocito.png&quot; alt=&quot;Monocito&quot;&gt;&lt;br&gt;&lt;span class=&quot;nombre&quot;&gt;Monocito&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flecha&quot;&gt;GM-CSF + IL-4&lt;br&gt;&lt;b&gt;→&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;cel&quot;&gt;&lt;img src=&quot;figures/cel_modc.png&quot; alt=&quot;moDC&quot;&gt;&lt;br&gt;&lt;span class=&quot;nombre rosa&quot;&gt;moDC&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;flecha&quot;&gt;GM-CSF + IL-4&lt;br&gt;+ IL-10&lt;br&gt;&lt;b&gt;→&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;cel&quot;&gt;&lt;img src=&quot;figures/cel_toldc.png&quot; alt=&quot;tolDC&quot;&gt;&lt;br&gt;&lt;span class=&quot;nombre amarilla&quot;&gt;tolDC&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;text-align:center; font-size:0.65em; margin-top:.4em;&quot;&gt;&lt;b&gt;moDC:&lt;/b&gt; dendrítica derivada de monocito · &lt;b&gt;tolDC:&lt;/b&gt; dendrítica tolerogénica&lt;/div&gt;
+]
+
+.pull-right[
+&lt;div class=&quot;cifras&quot; style=&quot;margin-top:1.2em;&quot;&gt;
+  &lt;div class=&quot;cifra&quot;&gt;&lt;span class=&quot;n&quot;&gt;33&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;mujeres mexicanas&lt;br&gt;10 controles · 23 con lupus&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;cifra&quot;&gt;&lt;span class=&quot;n&quot;&gt;99&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;transcriptomas&lt;br&gt;de RNA-seq&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;cifra&quot;&gt;&lt;span class=&quot;n&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;tipos celulares&lt;br&gt;monocito · moDC · tolDC&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;cifra&quot;&gt;&lt;span class=&quot;n&quot;&gt;94&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;genes diferencialmente&lt;br&gt;expresados en lupus&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;cifra&quot;&gt;&lt;span class=&quot;n&quot;&gt;32&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;genes estimulados&lt;br&gt;por interferón (ISG)&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;cifra destacada&quot;&gt;&lt;span class=&quot;n&quot;&gt;7&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;lecciones que reproducen&lt;br&gt;las figuras del artículo&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+]
+
+.left[.footnote[.black[
+Datos del artículo [Hernández-Ledesma, Coss-Navarrete *et al.* (2026) *Front. Immunol.* 17:1771959](https://doi.org/10.3389/fimmu.2026.1771959)
+]]]
+
+---
+
 ## Lo que vimos hoy, aplicado en **GeneExprLupusMx**
 
 .pull-left[
@@ -5271,7 +5322,7 @@ Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling o
 
 ---
 
-## GeneExprLupusMx en una imagen
+## Un estudio real, completo y listo para enseñar
 
 &lt;img src=&quot;data:image/png;base64,#figures/GeneExprLupusMx_overview_es.png&quot; alt=&quot;&quot; width=&quot;1536&quot; height=&quot;500px&quot; style=&quot;display: block; margin: auto;&quot; /&gt;
 
