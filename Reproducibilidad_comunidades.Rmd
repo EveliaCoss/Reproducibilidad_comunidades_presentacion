@@ -1,0 +1,837 @@
+---
+title: "Comunidades que transforman la ciencia"
+subtitle: "Hacia una ciencia reproducible, transparente y bien documentada"
+author: "Dra. Evelia Coss"
+date: "2026"
+output:
+  xaringan::moon_reader:
+    css: 
+      - xaringan-themer.css
+      - css/mi-tema.css
+    seal: false
+    self_contained: true
+    nature:
+      highlightStyle: googlecode
+      highlightLines: true
+      countIncrementalSlides: false
+      ratio: 16:9
+      slideNumberFormat: "%current%/%total%"           # Numeracion de paginas en el estilo 12/42 
+
+
+---
+
+```{r setup, include = FALSE}
+# Setup chunk
+# Paquetes a usar
+#options(htmltools.dir.version = FALSE) cambia la forma de incluir código, los colores
+
+library(knitr)
+library(tidyverse)
+library(xaringanExtra)
+library(icons)
+library(fontawesome)
+library(emo)
+library(countdown) # remotes::install_github("gadenbuie/countdown", subdir = "r"), Explicacion de su uso: https://pkg.garrickadenbuie.com/countdown/#5
+library(palmerpenguins)
+
+# set default options
+opts_chunk$set(collapse = TRUE,
+               dpi = 300,
+               warning = FALSE,
+               error = FALSE,
+               comment = "#")
+
+top_icon = function(x) {
+  icons::icon_style(
+    icons::fontawesome(x),
+    position = "fixed", top = 10, right = 10
+  )
+}
+
+knit_engines$set("yaml", "markdown")
+
+# Con la tecla "O" permite ver todas las diapositivas
+xaringanExtra::use_tile_view()
+# Agrega el boton de copiar los códigos de los chunks
+xaringanExtra::use_clipboard()
+
+# Crea paneles impresionantes 
+xaringanExtra::use_panelset()
+
+# Para compartir e incrustar en otro sitio web
+xaringanExtra::use_share_again()
+xaringanExtra::style_share_again(
+  share_buttons = c("twitter", "linkedin")
+)
+
+# Funcionalidades de los chunks, pone un triangulito junto a la línea que se señala
+xaringanExtra::use_extra_styles(
+  hover_code_line = TRUE,         #<<
+  mute_unhighlighted_code = TRUE  #<<
+)
+
+# Agregar web cam
+xaringanExtra::use_webcam()
+
+# barra de progreso
+xaringanExtra::use_progress_bar(color = "#0051BA", location = "top", height = "10px")
+```
+
+```{r xaringan-editable, echo=FALSE}
+# Para tener opciones para hacer editable algun chunk
+xaringanExtra::use_editable(expires = 1)
+# Para hacer que aparezca el lápiz y goma
+xaringanExtra::use_scribble()
+```
+
+```{r xaringan-themer Eve, include=FALSE, warning=FALSE}
+# Establecer colores para el tema
+library(xaringanthemer)
+
+palette <- c(
+ orange        = "#fb5607",
+ pink          = "#ff006e",
+ blue_violet   = "#8338ec",
+ zomp          = "#38A88E",
+ shadow        = "#87826E",
+ blue          = "#1381B0",
+ yellow_orange = "#FF961C"
+  )
+
+#style_xaringan(
+style_duo_accent(
+  background_color = "#FFFFFF", # color del fondo
+  link_color = "#562457", # color de los links
+  text_bold_color = "#0072CE",
+  primary_color = "#01002B", # Color 1
+  secondary_color = "#CB6CE6", # Color 2
+  inverse_background_color = "#00B7FF", # Color de fondo secundario 
+  colors = palette,
+  
+  # Tipos de letra
+  header_font_google = google_font("Barlow Condensed", "600"), #titulo
+  text_font_google   = google_font("Work Sans", "300", "300i"), #texto
+  code_font_google   = google_font("IBM Plex Mono") #codigo
+  #text_font_size = "1.5rem" # Tamano de letra
+)
+
+# https://www.rdocumentation.org/packages/xaringanthemer/versions/0.3.4/topics/style_duo_accent
+```
+
+
+class: title-slide, middle, center
+background-image: url(figures/HelloWorld_slide1.png) 
+background-position: 90% 75%, 75% 75%, center
+background-size: 1210px,210px, cover
+
+
+.center-column[
+# `r rmarkdown::metadata$title`
+### `r rmarkdown::metadata$subtitle`
+
+####`r rmarkdown::metadata$author` 
+#### `r rmarkdown::metadata$date`
+]
+
+.left[.footnote[[R-Ladies Theme](https://www.apreshill.com/project/rladies-xaringan/)]]
+
+---
+background-image: url(figures/liigh_unam_logo.png) 
+background-position: 10% 10%
+background-size: 10%
+class: middle, center
+
+
+# Sobre mi
+----
+
+.left-col[
+
+### `r fontawesome::fa("dna", fill = "#181818")` Dra. Evelia Lorena Coss-Navarrete
+
+Investigadora Posdoctoral en el Laboratorio Internacional de Investigación sobre el Genoma Humano [(LIIGH), UNAM](https://twitter.com/LIIGH_UNAM), campus Juriquilla
+
+[`r fontawesome::fa("github")` EveliaCoss.github.io](https://eveliacoss.github.io/)
+
+[`r fontawesome::fa(name = "envelope")` ecoss@liigh.unam.mx](mailto:ecoss@liigh.unam.mx)
+    
+]
+
+
+.center-col[
+
+### `r fontawesome::fa("star", fill = "#181818")` Miembro
+
+- [Rladies Morelia](https://www.facebook.com/profile.php?id=100093337606435)
+- [CDSB - Mexico](https://twitter.com/CDSBMexico)
+- [RIABIO](https://twitter.com/RiaBioNet)
+- [The Carpentries](https://carpentries.org/index.html)
+- [ISCB-RSG Mexico](https://rsg-mexico.iscbsc.org/)
+- [ISCB Wikipedia team](https://x.com/iscbwikiteam)
+- [rOpenSci Champions](https://ropensci.org/champions/)
+]
+
+.right-col[
+```{r, echo=FALSE, out.width='60%', fig.align='center'}
+knitr::include_graphics("figures/ViernesBioinfo_logo.png")
+```
+
+Coordinadora y fundadora de los *VieRnes de Bioinformática en el LIIGH*
+]
+
+---
+
+## Hoy vamos a platicar de ...
+
+.pull-left[
+1. **¿Por qué hablar de reproducibilidad?**
+2. **Transparencia** y ciencia abierta
+3. **Buenas prácticas** de documentación
+4. **Comunidades** que nos enseñan a hacerlo
+5. **LatinR** y ... ¡**useR! 2027 llega a Chile**! `r fontawesome::fa("plane-arrival")`
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/operncode.jpg")
+```
+]
+
+.left[.footnote[.black[
+Imagen: Scriberia para [The Turing Way](https://book.the-turing-way.org/) (CC-BY 4.0)
+]]]
+
+---
+
+class: inverse, center, middle
+
+`r fontawesome::fa("rotate", height = "3em")`
+
+# ¿Por qué hablar de reproducibilidad?
+
+---
+
+## ¿Hay una crisis de reproducibilidad?
+
+.pull-left[
+En 2016, *Nature* encuestó a **1,576 investigadores**:
+
+- **Más del 70%** no pudo reproducir los experimentos de otro grupo.
+- **Más del 50%** no pudo reproducir **sus propios** experimentos.
+- **52%** opinó que existe una *crisis significativa*.
+
+Entre las causas mencionadas: presión por publicar, reporte selectivo, **métodos y código no disponibles**.
+]
+
+.pull-right[
+.content-box-blue[
+La ciencia avanza cuando **otras personas pueden verificar, reutilizar y construir** sobre nuestro trabajo.
+]
+
+<br>
+
+.content-box-purple[
+Si nadie (ni tú) puede repetir tu análisis, **¿cómo sabemos que es correcto?**
+]
+]
+
+.left[.footnote[.black[
+Baker, M. (2016). [1,500 scientists lift the lid on reproducibility](https://www.nature.com/articles/533452a). *Nature*, 533, 452–454.
+]]]
+
+---
+
+## Reproducible, replicable, robusto y generalizable
+
+.pull-left[
+<table style="width:100%; text-align:center; font-size:0.9em;">
+  <tr><th></th><th>Mismos datos</th><th>Datos diferentes</th></tr>
+  <tr><th>Mismo análisis</th>
+      <td style="background:#d9f2e6;"><b>Reproducible</b></td>
+      <td style="background:#d6ecf7;"><b>Replicable</b></td></tr>
+  <tr><th>Análisis diferente</th>
+      <td style="background:#fde9d4;"><b>Robusto</b></td>
+      <td style="background:#eedcf7;"><b>Generalizable</b></td></tr>
+</table>
+
+<br>
+
+**Reproducible**: con **mis datos y mi código**, otra persona obtiene **los mismos resultados**.
+
+Es el **primer escalón**: si no es reproducible, difícilmente será replicable.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='80%', fig.align='center'}
+knitr::include_graphics("figures/Reproduciblereasearrch.png")
+```
+]
+
+.left[.footnote[.black[
+Definiciones de [The Turing Way](https://book.the-turing-way.org/reproducible-research/overview/overview-definitions)
+]]]
+
+---
+
+## Tu colaborador más cercano eres tú hace seis meses ...
+
+### ... pero no contesta correos `r fontawesome::fa("envelope")`
+
+.pull-left[
+```{r, echo=FALSE, out.width='75%', fig.align='center'}
+knitr::include_graphics("figures/meme_documentacion.jpg")
+```
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='75%', fig.align='center'}
+knitr::include_graphics("figures/meme3.jpeg")
+```
+]
+
+.left[.footnote[.black[
+Frase popularizada por Karl Broman en sus materiales sobre investigación reproducible.
+]]]
+
+---
+
+class: inverse, center, middle
+
+`r fontawesome::fa("eye", height = "3em")`
+
+# Transparencia y ciencia abierta
+
+---
+
+## Ser transparente es mostrar **cómo** llegamos al resultado
+
+.pull-left[
+- **Código abierto**: el análisis completo, no solo la figura final.
+- **Datos abiertos** (cuando es ético y legal): en repositorios públicos como GEO, SRA, Zenodo o Dryad.
+- **Métodos completos**: versiones de software, parámetros, semillas aleatorias.
+- **Acceso abierto**: preprints (bioRxiv, SciELO Preprints) y revistas abiertas.
+- **Licencias claras**: indican cómo se puede reutilizar tu trabajo (MIT, CC-BY).
+]
+
+.pull-right[
+### Principios **FAIR** para datos
+
+- **F**indable — Encontrables (identificador persistente, DOI)
+- **A**ccessible — Accesibles
+- **I**nteroperable — Interoperables (formatos estándar)
+- **R**eusable — Reutilizables (metadatos + licencia)
+
+.content-box-blue[
+Abierto **no** significa desordenado: compartir sin documentar no ayuda a nadie.
+]
+]
+
+.left[.footnote[.black[
+Wilkinson, M. D. *et al.* (2016). [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data*, 3, 160018.
+]]]
+
+---
+
+class: inverse, center, middle
+
+`r fontawesome::fa("book", height = "3em")`
+
+# Buenas prácticas de documentación
+
+---
+
+## 1. Organiza tu proyecto
+
+.pull-left[
+Un proyecto = una carpeta = un **R Project** (`.Rproj`)
+
+```
+mi_proyecto/
+├── README.md        # ¿Qué es y cómo se usa?
+├── mi_proyecto.Rproj
+├── data/
+│   ├── raw/         # Datos originales: ¡NO se tocan!
+│   └── processed/
+├── scripts/         # 01_limpieza.R, 02_analisis.R ...
+├── results/         # Figuras y tablas generadas
+└── renv.lock        # Versiones de los paquetes
+```
+
+- Usa **rutas relativas** con `here::here()`, nunca `setwd("C:/Users/yo/...")`.
+- Nombra los scripts **en orden** de ejecución.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/Rproject.png")
+```
+]
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
+]]]
+
+---
+
+## 2. Escribe un README
+
+.pull-left[
+El README es la **puerta de entrada** a tu proyecto. Como mínimo:
+
+- ¿**Qué** hace y por qué existe?
+- ¿**Cómo** se instala y ejecuta?
+- ¿Qué **datos** usa y de dónde vienen?
+- ¿Qué **versión** de R / paquetes se necesita?
+- ¿**Cómo citarlo** y bajo qué **licencia**?
+- ¿A quién **contactar**?
+]
+
+.pull-right[
+```markdown
+# Expresión de lncRNAs en frijol
+
+Análisis de RNA-seq del artículo X (2026).
+
+## Requisitos
+- R >= 4.4
+- Restaurar paquetes: `renv::restore()`
+
+## Uso
+1. Descarga los datos (GEO: GSE000000)
+2. Ejecuta `scripts/01_limpieza.R`
+3. Ejecuta `scripts/02_analisis.R`
+
+## Cita y licencia
+DOI: 10.5281/zenodo.0000000 | MIT
+```
+]
+
+---
+
+## 3. Documenta tu código
+
+.pull-left[
+- Comenta el **por qué**, no el *qué*.
+- Usa **nombres descriptivos**: `conteos_normalizados` > `x2`.
+- Convierte lo que repites en **funciones** y documéntalas con **roxygen2**.
+- Sigue una **guía de estilo** ([tidyverse style guide](https://style.tidyverse.org/)).
+]
+
+.pull-right[
+```{r, eval=FALSE}
+#' Normaliza conteos a CPM
+#'
+#' @param conteos Matriz de conteos crudos
+#'   (genes x muestras).
+#' @return Matriz en cuentas por millón.
+#' @examples
+#' cpm(matrix(1:6, nrow = 3))
+#' @export
+cpm <- function(conteos) {
+  # Dividimos entre el tamaño de librería
+  # para comparar muestras con distinta
+  # profundidad de secuenciación
+  t(t(conteos) / colSums(conteos)) * 1e6
+}
+```
+]
+
+---
+
+## 4. Une código, resultados y narrativa
+
+.pull-left[
+Con **R Markdown** o **Quarto** el reporte **se genera desde el código**:
+
+- Si cambian los datos, **re-renderizas** y todo se actualiza.
+- Sin copiar y pegar figuras a mano.
+- Salida en HTML, PDF, Word ... ¡y presentaciones!
+
+.content-box-blue[
+Esta presentación está hecha en **R Markdown** con `xaringan` y su código está en [GitHub](https://github.com/EveliaCoss/Comunidades_que_transforman_ciencia_presentacion).
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/rmarkdown_wizards.png")
+```
+]
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
+]]]
+
+---
+
+## 5. Controla versiones y el entorno
+
+.pull-left[
+- **Git + GitHub**: historial de cambios, colaboración y respaldo.
+- **renv**: congela las versiones de tus paquetes.
+- **`sessionInfo()`**: reporta tu entorno al final de cada análisis.
+- **`set.seed()`**: resultados aleatorios repetibles.
+- **Zenodo**: obtén un **DOI** para tu código y datos y hazlos citables.
+]
+
+.pull-right[
+```{r, eval=FALSE}
+# Al iniciar el proyecto
+renv::init()
+
+# Cada vez que instales algo nuevo
+renv::snapshot()
+
+# Otra persona (o tú en 2 años)
+renv::restore()
+
+# Al final del análisis
+set.seed(2026)
+sessionInfo()
+```
+]
+
+---
+
+## Lista de verificación para tu siguiente proyecto `r fontawesome::fa("list-check")`
+
+.pull-left[
+- ☐ Proyecto organizado (`.Rproj` + carpetas)
+- ☐ `README.md` claro
+- ☐ Datos crudos intactos
+- ☐ Código comentado y con funciones documentadas
+- ☐ Reporte en R Markdown / Quarto
+- ☐ Repositorio en Git/GitHub
+- ☐ Entorno congelado (`renv`)
+- ☐ Licencia y DOI
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/74f015a1-4d22-4b59-9fd0-69ca676d3f05_rw_3840.png")
+```
+]
+
+--
+
+.center[
+.content-box-purple[
+No necesitas hacerlo todo hoy: **empieza por el README**.
+]]
+
+---
+
+class: inverse, center, middle
+
+`r fontawesome::fa("people-group", height = "3em")`
+
+# Nadie aprende esto solo
+### Comunidades que impulsan la reproducibilidad
+
+---
+
+## Comunidades que enseñan buenas prácticas
+
+.pull-left[
+- [**The Carpentries**](https://carpentries.org/): talleres de Git, shell, R y Python con enfoque en **análisis reproducible**.
+- [**The Turing Way**](https://book.the-turing-way.org/): guía abierta y colaborativa sobre ciencia de datos **reproducible y ética**.
+- [**rOpenSci**](https://ropensci.org/): **revisión por pares** de paquetes de R; promueve código abierto y bien documentado.
+- [**nf-core**](https://nf-co.re/): pipelines bioinformáticos de Nextflow **revisados por la comunidad**.
+- [**R-Ladies**](https://rladies.org/): diversidad e inclusión en la comunidad de R.
+- [**ISCB-RSG-México**](https://rsg-mexico.iscbsc.org/): cursos gratuitos y journal club estudiantil.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='80%', fig.align='center'}
+knitr::include_graphics("figures/carpentries-logo.svg")
+```
+<br>
+```{r, echo=FALSE, out.width='60%', fig.align='center'}
+knitr::include_graphics("figures/nf-core-logo.png")
+```
+]
+
+---
+
+## The Carpentries
+
+.pull-left[
+Organización sin fines de lucro dedicada a enseñar habilidades fundamentales de **programación y ciencia de datos a investigadores de todo el mundo**.
+
+1. **Software Carpentry:** programación, **control de versiones** y automatización de tareas.
+
+2. **Data Carpentry:** manejo, limpieza y análisis de datos en distintas disciplinas.
+
+3. **Library Carpentry:** gestión de datos y herramientas digitales.
+
+Además, **forman instructores**: quien aprende, después enseña.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/carpentries_cifras.png")
+```
+
+.center[
+[`r fontawesome::fa("mug-saucer", height = "2em")`](https://carpentries.org/)
+]
+]
+
+---
+
+## Programa de Campeones de rOpenSci | **rOpenSci Champions**
+
+.pull-left[
+Programa de **12 meses** para personas de **grupos histórica y sistemáticamente excluidos** que quieren contribuir al software de investigación y a la ciencia abierta.
+
+- **Capacitación** en grupo y **mentoría** uno a uno.
+- **Proyecto propio**: crear un paquete de R, llevarlo a **revisión por pares** o ser revisor/a.
+- **Actividades de difusión**: charlas, blogs o grupos de estudio en tu comunidad.
+- Cohorte **2026**: **11 personas de Latinoamérica**, trabajando **en español** (dos de ellas de **Chile**).
+
+.center[
+[`r fontawesome::fa("globe", height = "2em")`]https://ropensci.org/champions/)
+]
+]
+
+.pull-right[
+.content-box-purple[
+**Soy Champion de rOpenSci 2026-2027** `r fontawesome::fa("star")`
+
+Mi objetivo: fortalecer comunidades como **VieRnes de Bioinformática**, **R-Ladies Morelia** y **RSG-México**, promoviendo paquetes de R con **estándares internacionales**, **documentación reproducible** y **revisión abierta**.
+]
+]
+
+.left[.footnote[.black[
+[Eleven Latin American Voices for Open Science: The New Cohort of Champions rOpenSci 2026](https://ropensci.org/blog/2026/06/09/champions-2026/)
+]]]
+
+---
+
+## R-Ladies México
+
+.pull-left[
+- Organización global que busca **promover la diversidad de género** en la comunidad de **R**.
+
+- Red de aprendizaje y colaboración con enfoque en **equidad, inclusión y visibilidad de mujeres en ciencia de datos**.
+
+- Sus materiales son **abiertos** y viven en GitHub: un ejemplo de transparencia en la enseñanza.
+
+.center[
+[`r fontawesome::fa("facebook", height = "2em")`](https://www.facebook.com/p/R-Ladies-Morelia-100093337606435/) [`r fontawesome::fa("mug-saucer", height = "2em")`](https://rladiesmx.netlify.app/) 
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='120%', fig.align='center'}
+knitr::include_graphics("figures/Capitulos_rladiesMexico.png")
+```
+]
+
+---
+
+## VieRnes de Bioinformática LIIGH-UNAM
+
+.pull-left[
+Cursos **gratuitos** desde septiembre 2023, con participantes de **13 países**.
+
+**Buenas prácticas** como eje transversal:
+
+- **Git + GitHub** desde las primeras sesiones
+- Documentación con **roxygen**
+- Reportes con **Quarto y R Markdown**
+- **Buenas prácticas** en bioinformática
+- Pipelines con **Nextflow**
+
+.content-box-blue[
+**Todo el material y las grabaciones son abiertos**: [GitHub](https://github.com/VieRnesBioinformatica) y [YouTube](https://www.youtube.com/@viernesdebioinfoliigh).
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='80%', fig.align='center'}
+knitr::include_graphics("figures/ViernesBioinfo_logo.png")
+```
+
+.center[https://viernesbioinformatica.github.io/]
+]
+
+---
+
+class: inverse, center, middle
+
+`r fontawesome::fa("earth-americas", height = "3em")`
+
+# LatinR
+### Conferencia Latinoamericana sobre Uso de R en Investigación + Desarrollo
+
+---
+
+## LatinR: R hecho en Latinoamérica
+
+.pull-left[
+- Nace en **2018 en Buenos Aires**, Argentina; en **2019 se realizó en Santiago de Chile**.
+- Charlas, pósters, **tutoriales** y el hackatón **HackeaR**.
+- Se presenta en **español, portugués e inglés**.
+- Propuestas evaluadas por **revisión por pares** (vía OpenReview).
+- **2026**: 9.ª edición en la **Universidad de Antioquia, Medellín**, Colombia (11–13 de noviembre).
+]
+
+.pull-right[
+.content-box-blue[
+Un espacio para **mostrar tu trabajo**, aprender de la región y encontrar colaboradores **en tu idioma**.
+]
+
+<br>
+
+.center[
+[`r fontawesome::fa("globe", height = "2em")`](https://latinr.org/) [`r fontawesome::fa("github", height = "2em")`](https://github.com/LatinR)
+
+**latinr.org**
+]
+]
+
+.left[.footnote[.black[
+Ojo: el sitio oficial es **latinr.org** (latin-r.com *no* es oficial).
+]]]
+
+---
+
+class: center, middle
+
+`r fontawesome::fa("plane-arrival", height = "3em")`
+
+# ¡**useR! 2027** llega a **Chile**!
+
+### La conferencia internacional de R, por **primera vez en Sudamérica**
+
+#### 20–23 de julio de 2027 · Centro de Extensión UC · Santiago
+
+**Y además será la 10.ª edición de LatinR** `r fontawesome::fa("heart", fill = "#ff006e")`
+
+---
+
+## useR! 2027 · Santiago de Chile
+
+.pull-left[
+- **Sede:** Centro de Extensión de la Pontificia Universidad Católica de Chile (UC), Av. Libertador Bernardo O'Higgins 390.
+- **Organiza:** Facultad de Matemáticas, UC.
+- Evento sin fines de lucro, organizado por voluntarios y con apoyo de la **R Foundation**.
+- useR! + LatinR juntos: la comunidad global de R **en nuestra región**.
+
+.center[
+[`r fontawesome::fa("globe", height = "2em")`](https://user2027.r-project.org/) [`r fontawesome::fa("linkedin", height = "2em")`](https://www.linkedin.com/company/user-conf) [`r fontawesome::fa("youtube", height = "2em")`](https://www.youtube.com/@useRConference_global)
+
+**user2027.r-project.org**
+]
+]
+
+.pull-right[
+### Fechas clave `r fontawesome::fa("calendar")`
+
+| Fecha | |
+|---|---|
+| **15 dic 2026** | Abre convocatoria |
+| **30 ene 2027** | Cierra convocatoria |
+| Inicios mar 2027 | Notificación |
+| **15 mar 2027** | Abre registro |
+| 15 jun 2027 | Cierra registro |
+| **20–23 jul 2027** | ¡Conferencia! |
+]
+
+---
+
+## ¿Cómo puedes participar?
+
+.pull-left[
+- **Envía una propuesta** (charla o póster): ¿hiciste un análisis reproducible, un paquete o un material de enseñanza? ¡Cuéntalo!
+- **Asiste** y conoce a quienes desarrollan las herramientas que usas.
+- **Súmate como voluntario/a**.
+- **Únete a una comunidad local**: R-Ladies, [useR Chile](https://www.meetup.com/useRchile/), VieRnes de Bioinformática, ISCB-RSG.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/presenting_monster.png")
+```
+]
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
+]]]
+
+---
+
+class: center, middle
+
+.content-box-blue[
+## Una ciencia **reproducible** se construye en **comunidad**
+
+Documenta para tu yo del futuro, comparte para los demás,
+y aprende con quienes ya recorrieron el camino.
+]
+
+<br>
+
+> Si he visto más lejos es porque estoy sobre los hombros de gigantes 
+> — Isaac Newton.
+
+---
+
+## Nuestras Redes sociales
+
+.pull-left[
+```{r, results='asis', echo=FALSE}
+cat('
+<div style="display:flex; justify-content:center; align-items:center;">
+  <div style="display:flex; justify-content:space-around; width:80%; text-align:center;">
+    <div>
+      <img src="figures/EveCoss.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
+      <b>Evelia Coss</b><br>
+      Coordinadora<br>Instructora
+    </div>
+    </div>
+    </div>
+')
+```
+
+.center[
+[`r fontawesome::fa("github", height = "2em")`](https://github.com/EveliaCoss) [`r fontawesome::fa("instagram", height = "2em")`](https://www.instagram.com/eveliacoss/) [`r fontawesome::fa("envelope", height = "2em")`](mailto:ecossnav@gmail.com)
+]]
+
+.pull-right[
+```{r, results='asis', echo=FALSE}
+cat('
+<div style="display:flex; justify-content:center; align-items:center;">
+  <div style="display:flex; justify-content:space-around; width:80%; text-align:center;">
+    <div>
+      <img src="figures/IsraelAguilar.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
+      <b>Israel Aguilar</b><br>
+      Coordinador<br>Instructor
+    </div>
+    </div>
+    </div>
+')
+```
+
+.center[
+[`r fontawesome::fa("github", height = "2em")`](https://github.com/Iaguilaror) [`r fontawesome::fa("researchgate", height = "2em")`](https://www.researchgate.net/profile/Israel-Aguilar-Ordonez) [`r fontawesome::fa("envelope", height = "2em")`](mailto:iaguilaror@gmail.com)
+]]
+
+---
+
+class: center, middle
+
+`r fontawesome::fa("code", height = "3em")`
+
+## Gracias por su atención
+
+Respira y coméntame tus dudas. 
+
+```{r, echo=FALSE, out.width='20%', fig.align='right'}
+knitr::include_graphics("figures/cat.png")
+```
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
+]]]
