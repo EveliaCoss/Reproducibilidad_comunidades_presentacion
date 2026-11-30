@@ -1008,6 +1008,13 @@ class: center, middle
 ]
 
 .pull-right[
+<div style="display:flex; justify-content:center; margin-bottom:.3em;">
+  <div style="display:inline-flex; align-items:center; gap:.5em; border:4px solid #2165B6; border-radius:16px; padding:.15em .7em; background:#FFFFFF;">
+    <span style="font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:3em; color:#2165B6; line-height:1;">useR!</span>
+    <span style="font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:1.3em; color:#01002B; line-height:1.1; text-align:left;">2027<br>Santiago · Chile</span>
+  </div>
+</div>
+
 ### Fechas clave `r fontawesome::fa("calendar")`
 
 | Fecha | |
