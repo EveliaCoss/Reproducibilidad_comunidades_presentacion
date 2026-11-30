@@ -234,7 +234,7 @@ Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
       <td style="background:#d6ecf7;"><b>Replicable</b></td></tr>
   <tr><th>Análisis diferente</th>
       <td style="background:#fde9d4;"><b>Robusto</b></td>
-      <td style="background:#eedcf7;"><b>Generalizable</b></td></tr>
+      <td style="background:#e6e6e6;"><b>Generalizable</b></td></tr>
 </table>
 
 <br>
@@ -256,21 +256,11 @@ Definiciones de [The Turing Way](https://book.the-turing-way.org/reproducible-re
 
 ---
 
-## Tu colaborador más cercano eres tú hace seis meses ...
+### Tu colaborador más cercano es tu "yo" de hace seis meses... y no contesta correos `r fontawesome::fa("envelope")`
 
-### ... pero no contesta correos `r fontawesome::fa("envelope")`
-
-.pull-left[
-```{r, echo=FALSE, out.width='75%', fig.align='center'}
+```{r, echo=FALSE, out.height='470px', fig.align='center'}
 knitr::include_graphics("figures/meme_documentacion.jpg")
 ```
-]
-
-.pull-right[
-```{r, echo=FALSE, out.width='75%', fig.align='center'}
-knitr::include_graphics("figures/meme3.jpeg")
-```
-]
 
 .left[.footnote[.black[
 Frase popularizada por Karl Broman en sus materiales sobre investigación reproducible.
