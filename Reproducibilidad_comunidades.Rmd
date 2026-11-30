@@ -248,12 +248,6 @@ Es el **primer escalón**: si no es reproducible, difícilmente será replicable
 Otras instituciones · colaboradores · <span style="visibility:hidden;">**nosotros mismos**</span>
 ]
 
-.pull-right[
-```{r, echo=FALSE, out.width='80%', fig.align='center'}
-knitr::include_graphics("figures/Reproduciblereasearrch.png")
-```
-]
-
 .left[.footnote[.black[
 Definiciones de [The Turing Way](https://book.the-turing-way.org/reproducible-research/overview/overview-definitions)
 ]]]
