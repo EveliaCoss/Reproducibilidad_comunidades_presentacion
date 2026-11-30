@@ -843,7 +843,19 @@ knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")
 
 ## 7 lecciones, paso a paso `r fontawesome::fa("book-open")`
 
+<style>
+.ruta ol { list-style:none; margin:0; padding:0; counter-reset:leccion; }
+.ruta li { position:relative; padding-left:54px; margin-bottom:14px; counter-increment:leccion; min-height:40px; display:flex; align-items:center; }
+.ruta li::before { content:counter(leccion); position:absolute; left:-9px; top:50%; transform:translateY(-55%); z-index:1; width:56px; height:48px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48'><path d='M26 15 Q22 6 18 3 M30 15 Q34 6 38 3' stroke='%2314164D' stroke-width='2' fill='none' stroke-linecap='round'/><g fill='%233D3F8F'><ellipse cx='15' cy='17' rx='13' ry='14' transform='rotate(-30 15 17)'/><ellipse cx='41' cy='17' rx='13' ry='14' transform='rotate(30 41 17)'/></g><g fill='%237B7FD0'><ellipse cx='17' cy='35' rx='9' ry='10' transform='rotate(30 17 35)'/><ellipse cx='39' cy='35' rx='9' ry='10' transform='rotate(-30 39 35)'/></g><circle cx='28' cy='26' r='11' fill='%2314164D' stroke='white' stroke-width='2'/></svg>") no-repeat center / contain; color:white; font-size:16px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; padding-top:4px; box-sizing:border-box; }
+.ruta li:last-child::before { background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48'><path d='M26 15 Q22 6 18 3 M30 15 Q34 6 38 3' stroke='%2314164D' stroke-width='2' fill='none' stroke-linecap='round'/><g fill='%23F2D77A'><ellipse cx='15' cy='17' rx='13' ry='14' transform='rotate(-30 15 17)'/><ellipse cx='41' cy='17' rx='13' ry='14' transform='rotate(30 41 17)'/></g><g fill='%23F7E6A8'><ellipse cx='17' cy='35' rx='9' ry='10' transform='rotate(30 17 35)'/><ellipse cx='39' cy='35' rx='9' ry='10' transform='rotate(-30 39 35)'/></g><circle cx='28' cy='26' r='11' fill='%2314164D' stroke='white' stroke-width='2'/></svg>"); }
+.ruta li:not(:last-child)::after { content:""; position:absolute; left:17px; top:60%; bottom:-30px; width:4px; background:#A9AEE8; }
+.boton { display:inline-block; background:#3D3F8F; color:#FFFFFF !important; padding:.35em .9em; border-radius:999px; text-decoration:none !important; border-bottom:none !important; font-weight:700; margin:.15em; }
+</style>
+
 .pull-left[
+.ruta[
 1. [Conociendo a las participantes](https://eveliacoss.github.io/GeneExprLupusMx/articles/clinical_es.html)
 2. [De las cuentas de RNA-seq a la exploración](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_RNAseq_es.html)
 3. [Genes diferencialmente expresados](https://eveliacoss.github.io/GeneExprLupusMx/articles/l3_DEGs_es.html)
@@ -851,6 +863,7 @@ knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")
 5. [Diferenciación de monocitos](https://eveliacoss.github.io/GeneExprLupusMx/articles/l5_DEGs_monocytes_diff_es.html)
 6. [La firma de las tolDC](https://eveliacoss.github.io/GeneExprLupusMx/articles/l6_DEGs_tolDcs_es.html)
 7. [¿Se diferencian igual pacientes y controles?](https://eveliacoss.github.io/GeneExprLupusMx/articles/l7_DEGs_between_groups_es.html)
+]
 
 .content-box-yellow[
 Cada lección **reproduce una figura del artículo**, paso a paso y con explicación biológica.
@@ -859,7 +872,7 @@ Cada lección **reproduce una figura del artículo**, paso a paso y con explicac
 
 .pull-right[
 .center[
-[Empieza aquí (español)](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_es.html) · [Start here (English)](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_en.html)
+<a class="boton" href="https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_es.html">🇲🇽 Empieza aquí</a> <a class="boton" href="https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_en.html">🇺🇸 Start here</a>
 ]
 
 ```{r, echo=FALSE, out.width='55%', fig.align='center'}
@@ -1048,39 +1061,34 @@ y aprende con quienes ya recorrieron el camino.
 
 ## Nuestras Redes sociales
 
-.pull-left[
-```{r, results='asis', echo=FALSE}
-cat('
-<div style="display:flex; justify-content:center; align-items:center;">
-  <div style="display:flex; justify-content:space-around; width:80%; text-align:center;">
-    <div>
-      <img src="figures/EveCoss.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
-      <b>Evelia Coss</b><br>
-      Coordinadora<br>Instructora
-    </div>
-    </div>
-    </div>
-')
-```
+.left-col[
+<div style="text-align:center;">
+  <img src="figures/ViernesBioinfo_logo.png" style="height:150px;"><br>
+  <b>VieRnes de Bioinformática</b><br>
+  LIIGH-UNAM
+</div>
+
+.center[
+[`r fontawesome::fa("github", height = "2em")`](https://github.com/VieRnesBioinformatica) [`r fontawesome::fa("youtube", height = "2em")`](https://www.youtube.com/@viernesdebioinfoliigh) [`r fontawesome::fa("globe", height = "2em")`](https://viernesbioinformatica.github.io/)
+]]
+
+.center-col[
+<div style="text-align:center;">
+  <img src="figures/EveCoss.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
+  <b>Evelia Coss</b><br>
+  Coordinadora<br>Instructora
+</div>
 
 .center[
 [`r fontawesome::fa("github", height = "2em")`](https://github.com/EveliaCoss) [`r fontawesome::fa("instagram", height = "2em")`](https://www.instagram.com/eveliacoss/) [`r fontawesome::fa("envelope", height = "2em")`](mailto:ecossnav@gmail.com)
 ]]
 
-.pull-right[
-```{r, results='asis', echo=FALSE}
-cat('
-<div style="display:flex; justify-content:center; align-items:center;">
-  <div style="display:flex; justify-content:space-around; width:80%; text-align:center;">
-    <div>
-      <img src="figures/IsraelAguilar.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
-      <b>Israel Aguilar</b><br>
-      Coordinador<br>Instructor
-    </div>
-    </div>
-    </div>
-')
-```
+.right-col[
+<div style="text-align:center;">
+  <img src="figures/IsraelAguilar.jpg" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"><br>
+  <b>Israel Aguilar</b><br>
+  Coordinador<br>Instructor
+</div>
 
 .center[
 [`r fontawesome::fa("github", height = "2em")`](https://github.com/Iaguilaror) [`r fontawesome::fa("researchgate", height = "2em")`](https://www.researchgate.net/profile/Israel-Aguilar-Ordonez) [`r fontawesome::fa("envelope", height = "2em")`](mailto:iaguilaror@gmail.com)
