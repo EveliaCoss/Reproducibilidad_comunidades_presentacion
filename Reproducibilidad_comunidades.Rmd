@@ -832,6 +832,117 @@ Datos del artículo [Hernández-Ledesma, Coss-Navarrete *et al.* (2026) *Front. 
 
 ---
 
+## Un estudio real, completo y listo para enseñar
+
+```{r, echo=FALSE, out.height='500px', fig.align='center'}
+knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")
+```
+
+
+---
+
+## 7 lecciones, paso a paso `r fontawesome::fa("book-open")`
+
+.pull-left[
+1. [Conociendo a las participantes](https://eveliacoss.github.io/GeneExprLupusMx/articles/clinical_es.html)
+2. [De las cuentas de RNA-seq a la exploración](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_RNAseq_es.html)
+3. [Genes diferencialmente expresados](https://eveliacoss.github.io/GeneExprLupusMx/articles/l3_DEGs_es.html)
+4. [Funciones biológicas de los DEG](https://eveliacoss.github.io/GeneExprLupusMx/articles/l4_GOterms_es.html)
+5. [Diferenciación de monocitos](https://eveliacoss.github.io/GeneExprLupusMx/articles/l5_DEGs_monocytes_diff_es.html)
+6. [La firma de las tolDC](https://eveliacoss.github.io/GeneExprLupusMx/articles/l6_DEGs_tolDcs_es.html)
+7. [¿Se diferencian igual pacientes y controles?](https://eveliacoss.github.io/GeneExprLupusMx/articles/l7_DEGs_between_groups_es.html)
+
+.content-box-yellow[
+Cada lección **reproduce una figura del artículo**, paso a paso y con explicación biológica.
+]
+]
+
+.pull-right[
+.center[
+[Empieza aquí (español)](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_es.html) · [Start here (English)](https://eveliacoss.github.io/GeneExprLupusMx/articles/intro_en.html)
+]
+
+```{r, echo=FALSE, out.width='55%', fig.align='center'}
+knitr::include_graphics("figures/chibi_lecciones.png")
+```
+
+<div style="display:flex; align-items:center; justify-content:center; gap:1em;">
+  <img src="figures/qr_GeneExprLupusMx_sitio.svg" style="width:120px;" alt="QR del sitio de GeneExprLupusMx">
+  <div style="text-align:center; font-size:0.8em;">Escanea y abre<br>el sitio del paquete<br><img src="figures/GeneExprLupusMx_logo.png" style="width:70px;" alt="Logo de GeneExprLupusMx"></div>
+</div>
+]
+
+---
+
+## Al terminar la ruta... `r fontawesome::fa("circle-check")`
+
+```{r, echo=FALSE, out.width='85%', fig.align='center'}
+knitr::include_graphics("figures/lesson7_final_es.png")
+```
+
+--
+
+.content-box-purple[
+**En las 7 lecciones** reproduces los **resultados** del artículo, descubres las **funciones biológicas** que cambian en el lupus y practicas con **retos** en cada una.
+]
+
+---
+
+class: shiny-oscura
+
+<style>
+.remark-slide-content.shiny-oscura { background:#3D3F8F; color:#FFFFFF; }
+.shiny-oscura h2, .shiny-oscura h3, .shiny-oscura strong { color:#FFFFFF; }
+.shiny-oscura .remark-slide-number { color:#FFFFFF; }
+.boton-app { display:inline-block; background:#F2D77A; color:#14164D !important; border-radius:999px; padding:.3em 1em; font-weight:700; text-decoration:none !important; border:none !important; }
+</style>
+
+## ¿Y si no programas en R?
+
+.pull-left[
+.center[
+<a href="https://eveliacossnav.shinyapps.io/GeneExprLupusMx_shinyapp/"><img src="figures/portada.png" style="height:450px;" alt="Póster: ¡Explora la Shiny app GeneExprLupusMx!"></a>
+]
+]
+
+.pull-right[
+### ¡Explora la Shiny app! `r fontawesome::fa("wand-magic-sparkles")`
+
+Los mismos datos, **sin escribir una línea de código**.
+
+.center[
+<a class="boton-app" href="https://eveliacossnav.shinyapps.io/GeneExprLupusMx_shinyapp/">▶ Abrir la app</a>
+
+<br>
+
+<img src="figures/qr_GeneExprLupusMx_shinyapp.svg" style="width:150px; background:#FFFFFF; padding:10px; border-radius:12px;" alt="QR de la Shiny app de GeneExprLupusMx">
+]
+]
+
+---
+
+## ¿Qué puedes hacer en la app?
+
+.pull-left[
+- **Participantes:** compara controles y pacientes
+- **Exploración:** agrupa muestras y busca genes
+- **Expresión diferencial:** 9 comparaciones interpretadas
+- **Funciones biológicas:** procesos que cambian
+- **Descargas:** tablas en CSV y figuras en PNG
+- **Aprende:** cada gráfica enlaza a su lección
+
+```{r, echo=FALSE, out.width='45%', fig.align='center'}
+knitr::include_graphics("figures/chibi_reading.png")
+```
+]
+
+.pull-right[
+<br>
+<a href="https://eveliacossnav.shinyapps.io/GeneExprLupusMx_shinyapp/"><img src="figures/captura_deg_app.png" style="width:100%; border:1px solid #DFE2FB; box-shadow:0 4px 16px rgba(20,22,77,.15);" alt="Captura de la sección de expresión diferencial de la app"></a>
+]
+
+---
+
 ## Lo que vimos hoy, aplicado en **GeneExprLupusMx**
 
 .pull-left[
@@ -851,15 +962,6 @@ Datos del artículo [Hernández-Ledesma, Coss-Navarrete *et al.* (2026) *Front. 
 .center[.content-box-blue[
 *«Tan abiertos como sea posible, tan cerrados como sea necesario»*: así aplicamos los **principios FAIR** sin descuidar a las participantes.
 ]]
-
----
-
-## Un estudio real, completo y listo para enseñar
-
-```{r, echo=FALSE, out.height='500px', fig.align='center'}
-knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")
-```
-
 
 ---
 
