@@ -654,32 +654,12 @@ knitr::include_graphics("figures/carpentries_cifras.png")
 
 ---
 
-## Programa de Campeones de rOpenSci | **rOpenSci Champions**
+class: inverse, center, middle
 
-.pull-left[
-Programa de **12 meses** para personas de **grupos histórica y sistemáticamente excluidos** que quieren contribuir al software de investigación y a la ciencia abierta.
+`r fontawesome::fa("seedling", height = "3em")`
 
-- **Capacitación** en grupo y **mentoría** uno a uno.
-- **Proyecto propio**: crear un paquete de R, llevarlo a **revisión por pares** o ser revisor/a.
-- **Actividades de difusión**: charlas, blogs o grupos de estudio en tu comunidad.
-- Cohorte **2026**: **11 personas de Latinoamérica**, trabajando **en español** (dos de ellas de **Chile**).
-
-.center[
-[`r fontawesome::fa("globe", height = "2em")`]https://ropensci.org/champions/)
-]
-]
-
-.pull-right[
-.content-box-purple[
-**Soy Champion de rOpenSci 2026-2027** `r fontawesome::fa("star")`
-
-Mi objetivo: fortalecer comunidades como **VieRnes de Bioinformática**, **R-Ladies Morelia** y **RSG-México**, promoviendo paquetes de R con **estándares internacionales**, **documentación reproducible** y **revisión abierta**.
-]
-]
-
-.left[.footnote[.black[
-[Eleven Latin American Voices for Open Science: The New Cohort of Champions rOpenSci 2026](https://ropensci.org/blog/2026/06/09/champions-2026/)
-]]]
+# ¿Cómo vivo la reproducibilidad?
+### Mis comunidades, el programa de Campeones de rOpenSci y mi paquete
 
 ---
 
@@ -730,6 +710,105 @@ knitr::include_graphics("figures/ViernesBioinfo_logo.png")
 
 .center[https://viernesbioinformatica.github.io/]
 ]
+
+---
+
+## Programa de Campeones de rOpenSci | **rOpenSci Champions**
+
+.pull-left[
+Programa de **12 meses** para personas de **grupos histórica y sistemáticamente excluidos** que quieren contribuir al software de investigación y a la ciencia abierta.
+
+- **Capacitación** en grupo y **mentoría** uno a uno.
+- **Proyecto propio**: crear un paquete de R, llevarlo a **revisión por pares** o ser revisor/a.
+- **Actividades de difusión**: charlas, blogs o grupos de estudio en tu comunidad.
+- Cohorte **2026**: **11 personas de Latinoamérica**, trabajando **en español** (dos de ellas de **Chile**).
+
+.center[
+[`r fontawesome::fa("globe", height = "2em")`](https://ropensci.org/champions/)
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='55%', fig.align='center'}
+knitr::include_graphics("figures/ropensci_logo.svg")
+```
+
+.content-box-purple[
+**Soy Champion de rOpenSci 2026-2027** `r fontawesome::fa("star")`
+
+Mi objetivo: fortalecer comunidades como **VieRnes de Bioinformática**, **R-Ladies Morelia** y **RSG-México**, promoviendo paquetes de R con **estándares internacionales**, **documentación reproducible** y **revisión abierta**.
+
+**Mi proyecto:** el paquete **GeneExprLupusMx** `r fontawesome::fa("arrow-right")`
+]
+]
+
+.left[.footnote[.black[
+[Eleven Latin American Voices for Open Science: The New Cohort of Champions rOpenSci 2026](https://ropensci.org/blog/2026/06/09/champions-2026/)
+]]]
+
+
+---
+
+## Mi paquete: **GeneExprLupusMx**
+
+.pull-left[
+Paquete de datos en R, **bilingüe** (español e inglés), con los perfiles de **RNA-seq** de monocitos, moDC y tolDC de **33 mujeres mexicanas** (10 controles y 23 con lupus; 99 muestras).
+
+**7 lecciones** reproducen, paso a paso, las figuras del artículo original.
+
+Pensado para **estudiantes y docentes** de bioinformática, inmunología y ciencias biomédicas.
+
+.content-box-purple[
+Lo presenté en **LatinR 2026** (Medellín) `r fontawesome::fa("heart", fill = "#ff006e")`
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='45%', fig.align='center'}
+knitr::include_graphics("figures/GeneExprLupusMx_logo.png")
+```
+
+.center[
+[`r fontawesome::fa("globe", height = "2em")`](https://eveliacoss.github.io/GeneExprLupusMx/) [`r fontawesome::fa("github", height = "2em")`](https://github.com/EveliaCoss/GeneExprLupusMx)
+
+**eveliacoss.github.io/GeneExprLupusMx**
+]
+]
+
+.left[.footnote[.black[
+Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling of dendritic cell tolerance dysfunction in women with systemic lupus erythematosus](https://doi.org/10.3389/fimmu.2026.1771959). *Front. Immunol.*
+]]]
+
+---
+
+## Lo que vimos hoy, aplicado en **GeneExprLupusMx**
+
+.pull-left[
+- **Código abierto:** todo en GitHub, con scripts en `data-raw/` y *checkpoints* de cada análisis.
+- **Métodos completos:** versiones archivadas de las herramientas (g:Profiler e113).
+- **Documentación:** funciones con roxygen2, lecciones y sitio web en dos idiomas.
+]
+
+.pull-right[
+- **Datos abiertos:** procesados en Zenodo (CC BY 4.0); FASTQ en EGA con **acceso controlado**.
+- **Licencia MIT** y un **DOI** en Zenodo por cada versión.
+- En **revisión por pares de rOpenSci**.
+]
+
+<br>
+
+.center[.content-box-blue[
+*«Tan abiertos como sea posible, tan cerrados como sea necesario»*: así aplicamos los **principios FAIR** sin descuidar a las participantes.
+]]
+
+---
+
+## GeneExprLupusMx en una imagen
+
+```{r, echo=FALSE, out.height='500px', fig.align='center'}
+knitr::include_graphics("figures/GeneExprLupusMx_overview_es.png")
+```
+
 
 ---
 
