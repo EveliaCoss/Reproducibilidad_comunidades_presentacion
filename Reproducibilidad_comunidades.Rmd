@@ -136,9 +136,9 @@ background-size: 1210px,210px, cover
 .left[.footnote[[R-Ladies Theme](https://www.apreshill.com/project/rladies-xaringan/)]]
 
 ---
-background-image: url(figures/liigh_unam_logo.png) 
+background-image: url(figures/logo_enes_juriquilla.png)
 background-position: 10% 10%
-background-size: 10%
+background-size: 12%
 class: middle, center
 
 
@@ -149,11 +149,12 @@ class: middle, center
 
 ### `r fontawesome::fa("dna", fill = "#181818")` Dra. Evelia Lorena Coss-Navarrete
 
-Investigadora Posdoctoral en el Laboratorio Internacional de Investigación sobre el Genoma Humano [(LIIGH), UNAM](https://twitter.com/LIIGH_UNAM), campus Juriquilla
+- **Data & AI Engineer** en [uDocz](https://www.udocz.com/)
+- [ENES-Juriquilla, UNAM](https://www.enesjuriquilla.unam.mx/)
 
 [`r fontawesome::fa("github")` EveliaCoss.github.io](https://eveliacoss.github.io/)
 
-[`r fontawesome::fa(name = "envelope")` ecoss@liigh.unam.mx](mailto:ecoss@liigh.unam.mx)
+[`r fontawesome::fa(name = "envelope")` ecossnav@gmail.com](mailto:ecossnav@gmail.com)
     
 ]
 
@@ -176,7 +177,7 @@ Investigadora Posdoctoral en el Laboratorio Internacional de Investigación sobr
 knitr::include_graphics("figures/ViernesBioinfo_logo.png")
 ```
 
-Coordinadora y fundadora de los *VieRnes de Bioinformática en el LIIGH*
+Coordinadora y fundadora de los *VieRnes de Bioinformática en el LIIGH-UNAM*
 ]
 
 ---
