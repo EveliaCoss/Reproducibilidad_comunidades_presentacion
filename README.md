@@ -1,4 +1,4 @@
-# Presentación “Comunidades que transforman la ciencia: hacia una ciencia reproducible, transparente y bien documentada”
+# Presentación “Si no se puede reproducir, ¿es ciencia? Comunidades que impulsan una ciencia reproducible, transparente y bien documentada”
 
 - Dra. Evelia Coss
 - Fecha: 15 de diciembre, 2026

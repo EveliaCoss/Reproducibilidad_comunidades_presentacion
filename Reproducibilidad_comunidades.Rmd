@@ -1,6 +1,6 @@
 ---
-title: "Comunidades que transforman la ciencia"
-subtitle: "Hacia una ciencia reproducible, transparente y bien documentada"
+title: "Si no se puede reproducir, ¿es ciencia?"
+subtitle: "Comunidades que impulsan una ciencia reproducible, transparente y bien documentada"
 author: "Dra. Evelia Coss"
 date: "15/diciembre/2026"
 output:
