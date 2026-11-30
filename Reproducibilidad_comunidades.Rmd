@@ -120,9 +120,8 @@ style_duo_accent(
 
 
 class: title-slide, middle, center
-background-image: url(figures/HelloWorld_slide1.png) 
-background-position: 90% 75%, 75% 75%, center
-background-size: 1210px,210px, cover
+background-image: url(figures/portada_reproducibilidad.svg)
+background-size: cover
 
 
 .center-column[
@@ -612,18 +611,17 @@ class: inverse, center, middle
 - [**The Turing Way**](https://book.the-turing-way.org/): guía abierta y colaborativa sobre ciencia de datos **reproducible y ética**.
 - [**rOpenSci**](https://ropensci.org/): **revisión por pares** de paquetes de R; promueve código abierto y bien documentado.
 - [**nf-core**](https://nf-co.re/): pipelines bioinformáticos de Nextflow **revisados por la comunidad**.
-- [**R-Ladies**](https://rladies.org/): diversidad e inclusión en la comunidad de R.
+- [**R-Ladies+**](https://rladies.org/): diversidad e inclusión de géneros subrepresentados en la comunidad de R.
 - [**ISCB-RSG-México**](https://rsg-mexico.iscbsc.org/): cursos gratuitos y journal club estudiantil.
 ]
 
 .pull-right[
-```{r, echo=FALSE, out.width='80%', fig.align='center'}
-knitr::include_graphics("figures/carpentries-logo.svg")
-```
-<br>
-```{r, echo=FALSE, out.width='60%', fig.align='center'}
-knitr::include_graphics("figures/nf-core-logo.png")
-```
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2em 1em; align-items:center; justify-items:center; margin-top:.5em;">
+  <img src="figures/carpentries-logo.svg" style="width:95%;" alt="The Carpentries">
+  <img src="figures/nf-core-logo.png" style="width:80%;" alt="nf-core">
+  <img src="figures/rladiesplus_logo_horizontal.svg" style="width:85%;" alt="R-Ladies+">
+  <img src="figures/LogoRSG-MX.jpg" style="width:45%;" alt="ISCB RSG México">
+</div>
 ]
 
 ---
