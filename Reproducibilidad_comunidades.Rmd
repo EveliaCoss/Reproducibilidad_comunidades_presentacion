@@ -134,6 +134,11 @@ background-size: cover
 
 .left[.footnote[[R-Ladies Theme](https://www.apreshill.com/project/rladies-xaringan/)]]
 
+<div style="position:absolute; right:45px; bottom:30px; text-align:center;">
+  <span style="font-size:0.85em; font-weight:600; color:#FFFFFF;">`r fontawesome::fa("mobile-screen", fill = "#FFFFFF")` Sigue la presentación</span><br>
+  <img src="figures/qr_presentacion.svg" style="width:125px; margin-top:6px; background:#FFFFFF; padding:6px; border-radius:12px;" alt="QR de la presentación">
+</div>
+
 ---
 background-image: url(figures/logo_enes_juriquilla.png)
 background-position: 10% 10%
@@ -181,47 +186,6 @@ Coordinadora y fundadora de los *VieRnes de Bioinformática en el LIIGH-UNAM*
 
 ---
 
-
-class: inverse, center, middle
-
-`r fontawesome::fa("rotate", height = "3em")`
-
-# ¿Por qué hablar de reproducibilidad?
-
----
-
-## ¿Hay una crisis de reproducibilidad?
-
-.pull-left[
-En 2016, *Nature* encuestó a **1,576 investigadores**:
-
-- **Más del 70%** no pudo reproducir los experimentos de otro grupo.
-- **Más del 50%** no pudo reproducir **sus propios** experimentos.
-- **52%** opinó que existe una *crisis significativa*.
-
-Entre las causas mencionadas: presión por publicar, reporte selectivo, **métodos y código no disponibles**.
-
-.content-box-purple[
-Si nadie (ni tú) puede repetir tu análisis, **¿cómo sabemos que es correcto?**
-]
-]
-
-.pull-right[
-.content-box-blue[
-La ciencia avanza cuando **otras personas pueden verificar, reutilizar y construir** sobre nuestro trabajo.
-]
-
-```{r, echo=FALSE, out.width='90%', fig.align='center'}
-knitr::include_graphics("figures/reproducibility_court.png")
-```
-]
-
-.left[.footnote[.black[
-Baker, M. (2016). [1,500 scientists lift the lid on reproducibility](https://www.nature.com/articles/533452a). *Nature*, 533, 452–454.<br>
-Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
-]]]
-
----
 
 ## Reproducible, replicable, robusto y generalizable
 
@@ -290,6 +254,39 @@ Definiciones de [The Turing Way](https://book.the-turing-way.org/reproducible-re
 
 ---
 
+## ¿Hay una crisis de reproducibilidad?
+
+.pull-left[
+En 2016, *Nature* encuestó a **1,576 investigadores**:
+
+- **Más del 70%** no pudo reproducir los experimentos de otro grupo.
+- **Más del 50%** no pudo reproducir **sus propios** experimentos.
+- **52%** opinó que existe una *crisis significativa*.
+
+Entre las causas mencionadas: presión por publicar, reporte selectivo, **métodos y código no disponibles**.
+
+.content-box-purple[
+Si nadie (ni tú) puede repetir tu análisis, **¿cómo sabemos que es correcto?**
+]
+]
+
+.pull-right[
+.content-box-blue[
+La ciencia avanza cuando **otras personas pueden verificar, reutilizar y construir** sobre nuestro trabajo.
+]
+
+```{r, echo=FALSE, out.width='90%', fig.align='center'}
+knitr::include_graphics("figures/reproducibility_court.png")
+```
+]
+
+.left[.footnote[.black[
+Baker, M. (2016). [1,500 scientists lift the lid on reproducibility](https://www.nature.com/articles/533452a). *Nature*, 533, 452–454.<br>
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
+]]]
+
+---
+
 ### Tu colaborador más cercano es tu "yo" de hace seis meses... y no contesta correos `r fontawesome::fa("envelope")`
 
 ```{r, echo=FALSE, out.height='470px', fig.align='center'}
@@ -297,7 +294,7 @@ knitr::include_graphics("figures/meme_documentacion.jpg")
 ```
 
 .left[.footnote[.black[
-Frase popularizada por Karl Broman en sus materiales sobre investigación reproducible.
+Frase de [Karl Broman](https://github.com/kbroman/Tools4RR), parafraseando a Mark Holder ([tuit original de Karen Cranston](https://twitter.com/kcranstn/status/370914072511791104)).
 ]]]
 
 ---
@@ -388,33 +385,132 @@ Basado en [Heladia Salgado](https://lcg-cursos.github.io/material/introbioinfo/L
 ]
 
 .pull-right[
-### Principios **FAIR** para datos
-
-- **F**indable — Encontrables (identificador persistente, DOI)
-- **A**ccessible — Accesibles
-- **I**nteroperable — Interoperables (formatos estándar)
-- **R**eusable — Reutilizables (metadatos + licencia)
+```{r, echo=FALSE, out.width='62%', fig.align='center'}
+knitr::include_graphics("figures/caja_transparente.svg")
+```
 
 .content-box-blue[
 Abierto **no** significa desordenado: compartir sin documentar no ayuda a nadie.
 ]
 ]
 
-.left[.footnote[.black[
-Wilkinson, M. D. *et al.* (2016). [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data*, 3, 160018.
-]]]
+---
+
+## Principios **FAIR** para datos
+
+.pull-left[
+- **F**indable — **Encontrables**: identificador persistente (DOI) y metadatos ricos.
+- **A**ccessible — **Accesibles**: se obtienen por un protocolo estándar, aunque pidan autorización.
+- **I**nteroperable — **Interoperables**: formatos y vocabularios estándar.
+- **R**eusable — **Reutilizables**: metadatos claros, licencia y procedencia.
+
+FAIR **no** es lo mismo que abierto: los datos sensibles (p. ej. de pacientes) también pueden ser FAIR con **acceso controlado** (EGA, dbGaP).
+
+.content-box-purple[
+*«Tan abiertos como sea posible, tan cerrados como sea necesario»*
+]
+]
+
+.pull-right[
+**Dato extra: FAIR-R**, una quinta letra para la era de la IA
+
+<img src="figures/fair_r_principios.png" style="width:88%; display:block; margin:0.3em auto;" alt="Principios FAIR-R">
+
+<div class="content-box-yellow" style="font-size:0.8em;">
+<b>R</b>eadiness for AI, <i>preparados para la IA</i>, implica:
+<ul style="margin:0.3em 0 0 0;">
+<li>Etiquetado y anotación exhaustivos.</li>
+<li>Procedencia y linaje documentados.</li>
+<li>Estándares, formatos y metadatos homogéneos.</li>
+<li>Cobertura y calidad suficientes para <b>evitar sesgos</b>.</li>
+<li>Licencias claras para su uso en <b>entrenamiento</b>.</li>
+</ul>
+</div>
+]
+
+<div class="footnote" style="font-size:55%; line-height:1.4; bottom:0.6em; color:#000;">
+Wilkinson, M. D. <i>et al.</i> (2016). <a href="https://doi.org/10.1038/sdata.2016.18">The FAIR Guiding Principles for scientific data management and stewardship</a>. <i>Scientific Data</i>, 3, 160018; Comisión Europea (2016). <a href="https://ec.europa.eu/research/participants/data/ref/h2020/grants_manual/hi/oa_pilot/h2020-hi-oa-data-mgt_en.pdf">H2020 Guidelines on FAIR Data Management</a>; Verhulst, S. G. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5164337">Moving Toward the FAIR-R principles: Advancing AI-Ready Data</a>; Imagen y FAIR-R: <a href="https://www.juntadeandalucia.es/datosabiertos/portal/actualidad/detalle/2296">Junta de Andalucía, Datos Abiertos (2025)</a>.
+</div>
 
 ---
 
 class: inverse, center, middle
 
-`r fontawesome::fa("book", height = "3em")`
+`r fontawesome::fa("shoe-prints", height = "3em")`
 
-# Buenas prácticas de documentación
+# Pasos hacia la investigación reproducible
+
+### Un paso a la vez
+
+---
+
+## Pasos hacia la investigación reproducible
+
+.pull-left[
+1. `r fontawesome::fa("folder-tree")` **Organiza** tus datos y tu código
+2. `r fontawesome::fa("scroll")` Haz **todo con código**: un script por tarea
+3. `r fontawesome::fa("gears")` **Automatiza** el proceso: un *pipeline* de punta a punta
+4. `r fontawesome::fa("code")` Convierte el código repetido en **funciones**
+5. `r fontawesome::fa("file-lines")` Convierte tus scripts en **reportes reproducibles**
+6. `r fontawesome::fa("box")` Empaqueta tus funciones en **paquetes**
+7. `r fontawesome::fa("code-branch")` Usa **control de versiones** (Git/GitHub)
+8. `r fontawesome::fa("scale-balanced")` Ponle **licencia** a tu trabajo
+
+.content-box-purple[
+*«Parcialmente reproducible es mejor que nada reproducible»*: no intentes cambiar **todo** a la vez.
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/this_is_fine.png")
+```
+]
+
+.left[.footnote[.black[
+Basado en Karl Broman, [*initial steps toward reproducible research*](https://kbroman.org/steps2rr/). Meme: KC Green, *On Fire*.
+]]]
+
+---
+
+## 1. Organiza tus datos: el ciclo de vida de los datos
+
+.pull-left[
+Los datos **no terminan** cuando publicas: tienen un ciclo de vida y en **cada etapa** se gana (o se pierde) reproducibilidad.
+
+<table style="width:100%; font-size:0.85em;">
+  <tr><th>Etapa</th><th>Práctica reproducible</th></tr>
+  <tr><td style="background:#d9f2e6;"><b>Planificar</b></td><td>Plan de gestión de datos: formato, dónde se guardan, licencia</td></tr>
+  <tr><td style="background:#d9f2e6;"><b>Recolectar</b></td><td>Datos crudos <b>intactos</b> + metadatos desde el inicio</td></tr>
+  <tr><td style="background:#d6ecf7;"><b>Procesar</b></td><td>Limpieza <b>con scripts</b>, nunca a mano</td></tr>
+  <tr><td style="background:#d6ecf7;"><b>Analizar</b></td><td>Código versionado, semillas, versiones de paquetes</td></tr>
+  <tr><td style="background:#fde9d4;"><b>Preservar</b></td><td>Formatos abiertos (CSV, TSV) y respaldos</td></tr>
+  <tr><td style="background:#fde9d4;"><b>Compartir</b></td><td>Repositorio con DOI (GEO, SRA, Zenodo) + licencia</td></tr>
+  <tr><td style="background:#e6e6e6;"><b>Reutilizar</b></td><td>Otra persona (¡o tú!) inicia un nuevo ciclo</td></tr>
+</table>
+]
+
+.pull-right[
+<br><br>
+.content-box-blue[
+`r fontawesome::fa("recycle")` Si un dato **no se puede reutilizar**, el ciclo se rompe y alguien tendrá que **volver a generarlo**.
+]
+
+<br>
+
+.content-box-purple[
+Planear desde el inicio es más barato que **reconstruir** al final.
+]
+]
+
+.left[.footnote[.black[
+Adaptado del ciclo de vida de los datos de investigación, [UK Data Service](https://ukdataservice.ac.uk/learning-hub/research-data-management/).
+]]]
 
 ---
 
 ## 1. Organiza tu proyecto
+<h3 style="margin-top:-0.8em; margin-bottom:-0.4em;">Tus datos y tu código</h3>
 
 .pull-left[
 Un proyecto = una carpeta = un **R Project** (`.Rproj`)
@@ -426,69 +522,293 @@ mi_proyecto/
 ├── data/
 │   ├── raw/         # Datos originales: ¡NO se tocan!
 │   └── processed/
-├── scripts/         # 01_limpieza.R, 02_analisis.R ...
+├── scripts/         # 01_descarga.R, 02_limpieza.R ...
 ├── results/         # Figuras y tablas generadas
-└── renv.lock        # Versiones de los paquetes
+├── run_all.R        # Paso 3
+└── renv.lock        # Paso 6
 ```
 
-- Usa **rutas relativas** con `here::here()`, nunca `setwd("C:/Users/yo/...")`.
-- Nombra los scripts **en orden** de ejecución.
+Usa **rutas relativas** con `here::here()`, nunca `setwd("C:/Users/yo/...")`.
 ]
 
 .pull-right[
-```{r, echo=FALSE, out.width='100%', fig.align='center'}
-knitr::include_graphics("figures/Rproject.png")
-```
+**Si usas hojas de cálculo** (Broman y Woo, 2018):
+
+- Sé **consistente**: mismos códigos, nombres e identificadores.
+- Fechas como **AAAA-MM-DD**.
+- **Una sola cosa** por celda y **sin celdas vacías**.
+- Forma de **rectángulo**: una fila por observación.
+- Escribe un **diccionario de datos**.
+- **Sin cálculos** ni colores como información en los datos crudos.
+- Guarda en **texto plano** (CSV).
 ]
 
 .left[.footnote[.black[
-Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
+Broman, K. W. & Woo, K. H. (2018). [Data Organization in Spreadsheets](https://doi.org/10.1080/00031305.2017.1375989). *The American Statistician*, 72(1), 2–10. Tutorial: [kbroman.org/dataorg](https://kbroman.org/dataorg/)
 ]]]
 
 ---
 
-## 2. Escribe un README
+## 1. Escribe un README: la puerta de entrada
 
 .pull-left[
-El README es la **puerta de entrada** a tu proyecto. Como mínimo:
+**¿Qué debe contener?**
 
-- ¿**Qué** hace y por qué existe?
-- ¿**Cómo** se instala y ejecuta?
-- ¿Qué **datos** usa y de dónde vienen?
-- ¿Qué **versión** de R / paquetes se necesita?
-- ¿**Cómo citarlo** y bajo qué **licencia**?
-- ¿A quién **contactar**?
+- **Qué** es y por qué existe.
+- **Datos**: de dónde vienen (DOI, accesión).
+- **Requisitos**: versión de R y paquetes.
+- **Cómo reproducirlo**, paso a paso.
+- **Estructura** de carpetas.
+- **Cita**, **licencia** y **contacto**.
+
+Créalo con `usethis::use_readme_md()`.
+
+.content-box-blue[
+`r fontawesome::fa("book-open")` **Guías y plantillas:**
+[The Turing Way](https://book.the-turing-way.org/project-design/pd-overview/project-repo/project-repo-readme) ·
+[Cornell: READMEs para datos](https://data.research.cornell.edu/data-management/sharing/readme/) ·
+[makeareadme.com](https://www.makeareadme.com/) ·
+[rOpenSci: README de paquetes](https://devguide.ropensci.org/pkg_building.html#readme)
+]
 ]
 
 .pull-right[
 ```markdown
 # Expresión de lncRNAs en frijol
+Qué hace y por qué existe, en 1-2 frases.
 
-Análisis de RNA-seq del artículo X (2026).
+## Datos
+RNA-seq en GEO: GSE000000
 
 ## Requisitos
-- R >= 4.4
-- Restaurar paquetes: `renv::restore()`
+R >= 4.4 · `renv::restore()`
 
-## Uso
-1. Descarga los datos (GEO: GSE000000)
-2. Ejecuta `scripts/01_limpieza.R`
-3. Ejecuta `scripts/02_analisis.R`
+## Cómo reproducirlo
+`Rscript run_all.R`
 
-## Cita y licencia
-DOI: 10.5281/zenodo.0000000 | MIT
+## Estructura
+data/ · scripts/ · results/
+
+## Cita, licencia y contacto
+DOI: 10.5281/zenodo.0000000 · MIT
+tu_correo@institucion.mx
 ```
 ]
 
 ---
 
-## 3. Documenta tu código
+## 2. Haz todo con código: un script por tarea
 
 .pull-left[
+- **Cada paso**, desde los datos crudos hasta la figura final, queda **escrito en código**.
+- Nada de *clic, copiar y pegar*: lo que hiciste con el ratón **no se puede repetir** (ni recordar).
+- Los datos crudos **nunca se editan a mano**, ni en Excel.
+
+**Un script por tarea**, no uno gigante sin pies ni cabeza:
+
+- Cada script hace **una sola cosa** y se nombra **en orden**.
+- **Lee** de disco y **escribe** a disco: entradas y salidas claras (¡listo para el paso 3!).
+
+]
+
+.pull-right[
+```
+scripts/
+├── 01_descarga.R   # data/raw/
+├── 02_limpieza.R   # raw -> processed/
+├── 03_analisis.R   # processed -> results/
+└── 04_figuras.R    # results/ -> figuras
+```
+
+```{r, eval=FALSE}
+# scripts/02_limpieza.R: solo limpia
+crudos <- readr::read_csv(
+  "data/raw/conteos.csv")
+limpios <- dplyr::distinct(crudos)
+readr::write_csv(limpios,
+  "data/processed/limpios.csv")
+```
+
+.content-box-purple[
+Si no está en código, **no pasó**.
+]
+]
+
+---
+background-image: url(figures/prueba_fuego.svg)
+background-position: 88% 88%
+background-size: 15%
+
+## La prueba de fuego
+
+.pull-left[
+Antes de compartir tu análisis, **bórralo todo** y vuelve a correrlo desde cero:
+
+- `r fontawesome::fa("broom")` **La escoba** del panel *Environment* (o `rm(list = ls())`): elimina todas las variables.
+- `r fontawesome::fa("rotate")` **Reinicia R**: *Session › Restart R* (`Ctrl/Cmd + Shift + F10`).
+
+Corre tus scripts **en orden**. ¿Obtienes **los mismos datos y resultados**?
+
+- `r fontawesome::fa("check")` **Sí**: tu análisis no depende de nada que hiciste "a mano".
+- `r fontawesome::fa("xmark")` **No**: algo vivía solo en tu sesión (un objeto, un paquete cargado, una línea que corriste en la consola). Es mejor **depurar** y estar seguros de que todo es reproducible.
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/escoba_rstudio.png")
+```
+
+.content-box-yellow[
+`r fontawesome::fa("triangle-exclamation")` La escoba borra los objetos, pero **no** descarga los paquetes ni restablece las opciones: la prueba completa es **reiniciar R**.
+]
+
+]
+
+.left[.footnote[.black[
+Imagen adaptada de la [RStudio User Guide](https://docs.posit.co/ide/user/ide/guide/ui/ui-panes.html) (Posit).
+]]]
+
+---
+
+## Guarda resultados intermedios: `.rds` y `.RData`
+
+.pull-left[
+Si un paso **tarda** (alinear, normalizar, ajustar modelos), guarda su resultado **desde el script** y reutilízalo: un *checkpoint*.
+
+<table style="width:100%; font-size:0.8em;">
+  <tr><th></th><th>.rds</th><th>.RData</th></tr>
+  <tr><th>Guarda</th><td><b>Un</b> objeto</td><td><b>Varios</b> objetos</td></tr>
+  <tr><th>Escribir</th><td><code>saveRDS()</code></td><td><code>save()</code></td></tr>
+  <tr><th>Leer</th><td><code>x <- readRDS()</code></td><td><code>load()</code></td></tr>
+  <tr><th>Al cargar</th><td>Tú eliges el nombre</td><td>Recupera los nombres originales<br>(¡puede sobrescribir variables!)</td></tr>
+</table>
+
+<br>
+
+.content-box-blue[
+`.rds` para un objeto; `.RData` para agrupar varios objetos relacionados.
+]
+]
+
+.pull-right[
+```{r, eval=FALSE}
+# 03_analisis.R: tarda horas
+dds <- DESeq2::DESeq(dds)
+saveRDS(dds, "results/dds.rds")
+
+# 04_figuras.R: carga en segundos
+dds <- readRDS("results/dds.rds")
+
+# Varios objetos a la vez
+save(dds, res, file = "results/dea.RData")
+load("results/dea.RData") # crea dds y res
+```
+
+.content-box-purple[
+Un `.RData` que **tu script** guarda a propósito es un *checkpoint*. El que RStudio guarda **solo al cerrar** es un estado que nadie sabe cómo se creó.
+]
+]
+
+---
+
+## 3. Automatiza el proceso: un *pipeline* de punta a punta
+
+.pull-left[
+Un ***pipeline*** encadena tus scripts para correr el análisis **completo, de punta a punta, con un solo comando**.
+
+- Un script "director" (`run_all.R`) llama a cada paso **en orden**.
+- Mejor aún: cada paso es una **función** con entradas y salidas claras (paso 4).
+- Al iniciar, **restaura las versiones** de los paquetes con [`renv`](https://rstudio.github.io/renv/).
+- Al terminar, **registra el entorno** (`sessionInfo()`) junto a tus resultados.
+
+.content-box-blue[
+¿Quieres ir más lejos? [**{targets}**](https://docs.ropensci.org/targets/) (rOpenSci) o **GNU Make** solo vuelven a correr lo que **cambió**.
+]
+]
+
+.pull-right[
+```{r, eval=FALSE}
+# run_all.R: todo de punta a punta
+
+# Mismas versiones de paquetes
+renv::restore()
+
+source("scripts/01_descarga.R")
+source("scripts/02_limpieza.R")
+source("scripts/03_analisis.R")
+source("scripts/04_figuras.R")
+
+# Deja constancia del entorno usado
+writeLines(capture.output(sessionInfo()),
+           "results/sessionInfo.txt")
+```
+
+Desde la terminal: `Rscript run_all.R`
+]
+
+.left[.footnote[.black[
+[renv](https://rstudio.github.io/renv/) · Para ir más lejos: Karl Broman, [*minimal make*](https://kbroman.org/minimal_make/) · [{targets}](https://docs.ropensci.org/targets/).
+]]]
+
+---
+
+## 4. Convierte el código repetido en funciones
+
+.pull-left[
+**¿Qué debe tener una función?**
+
+```{r, eval=FALSE}
+# 1. Un nombre con verbo: qué hace
+normalizar_cpm <- function(conteos) {
+  # 2. Argumentos: todo entra por aquí
+  # 3. Una sola tarea
+  t(t(conteos) / colSums(conteos)) * 1e6
+}  # 4. Devuelve un resultado claro
+```
+
+Nada de depender de variables "sueltas" del entorno.
+
+.content-box-purple[
+**Regla de tres:** si copiaste un bloque **tres veces**, conviértelo en función.
+]
+]
+
+.pull-right[
+**¿Cómo nos ayuda?**
+
+```{r, eval=FALSE}
+# Antes: copiar, pegar... y equivocarse
+cpm_a <- t(t(a) / colSums(a)) * 1e6
+cpm_b <- t(t(b) / colSums(a)) * 1e6 #<<
+
+# Después: un solo lugar para corregir
+cpm_a <- normalizar_cpm(a)
+cpm_b <- normalizar_cpm(b)
+```
+
+- Corriges un error en **un solo lugar**.
+- Código más **corto y legible**.
+- La reutilizas en tu *pipeline* (paso 3), en tu paquete (paso 6) y en otros proyectos.
+]
+
+---
+
+## 4. Documenta tus funciones: es fundamental
+
+.pull-left[
+Sin documentación, una función es una **caja negra**: nadie (ni tú en seis meses) sabe qué espera ni qué devuelve.
+
 - Comenta el **por qué**, no el *qué*.
 - Usa **nombres descriptivos**: `conteos_normalizados` > `x2`.
-- Convierte lo que repites en **funciones** y documéntalas con **roxygen2**.
 - Sigue una **guía de estilo** ([tidyverse style guide](https://style.tidyverse.org/)).
+- Documenta con **roxygen2**: los comentarios `#'` se vuelven la página de ayuda (`?normalizar_cpm`).
+
+<table style="width:100%; font-size:0.8em;">
+  <tr><td><code>@param</code></td><td>Qué entra (cada argumento)</td></tr>
+  <tr><td><code>@return</code></td><td>Qué sale</td></tr>
+  <tr><td><code>@examples</code></td><td>Cómo se usa</td></tr>
+  <tr><td><code>@export</code></td><td>Disponible al cargar el paquete</td></tr>
+</table>
 ]
 
 .pull-right[
@@ -499,9 +819,9 @@ DOI: 10.5281/zenodo.0000000 | MIT
 #'   (genes x muestras).
 #' @return Matriz en cuentas por millón.
 #' @examples
-#' cpm(matrix(1:6, nrow = 3))
+#' normalizar_cpm(matrix(1:6, nrow = 3))
 #' @export
-cpm <- function(conteos) {
+normalizar_cpm <- function(conteos) {
   # Dividimos entre el tamaño de librería
   # para comparar muestras con distinta
   # profundidad de secuenciación
@@ -510,9 +830,42 @@ cpm <- function(conteos) {
 ```
 ]
 
+.left[.footnote[.black[
+[roxygen2](https://roxygen2.r-lib.org/) · [tidyverse style guide](https://style.tidyverse.org/)
+]]]
+
 ---
 
-## 4. Une código, resultados y narrativa
+## 4. Programación defensiva
+
+.pull-left[
+Alguien (¡o tú!) usará tu función **como nunca imaginaste**. Anticípate:
+
+- **Valida las entradas**: tipo, dimensiones, `NA`, valores imposibles.
+- **Falla pronto y con mensajes claros**: `stop()`, `stopifnot()`.
+- **Avisa** con `warning()` si algo es raro pero no fatal.
+- Prueba los casos raros con **testthat**.
+
+```{r, eval=FALSE}
+normalizar_cpm <- function(conteos) {
+  stopifnot(is.matrix(conteos), #<<
+            is.numeric(conteos)) #<<
+  if (any(conteos < 0, na.rm = TRUE)) #<<
+    stop("Hay conteos negativos") #<<
+  t(t(conteos) / colSums(conteos)) * 1e6
+}
+```
+]
+
+.pull-right[
+```{r, echo=FALSE, out.height='420px', fig.align='center'}
+knitr::include_graphics("figures/meme_interfaz_usuario.png")
+```
+]
+
+---
+
+## 5. Reportes reproducibles: une código, resultados y narrativa
 
 .pull-left[
 Con **R Markdown** o **Quarto** el reporte **se genera desde el código**:
@@ -522,7 +875,7 @@ Con **R Markdown** o **Quarto** el reporte **se genera desde el código**:
 - Salida en HTML, PDF, Word ... ¡y presentaciones!
 
 .content-box-blue[
-Esta presentación está hecha en **R Markdown** con `xaringan` y su código está en [GitHub](https://github.com/EveliaCoss/Comunidades_que_transforman_ciencia_presentacion).
+Esta presentación está hecha en **R Markdown** con `xaringan` y su código está en [GitHub](https://github.com/EveliaCoss/Reproducibilidad_comunidades_presentacion).
 ]
 ]
 
@@ -538,14 +891,16 @@ Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
 
 ---
 
-## 5. Controla versiones y el entorno
+## 6. Empaqueta tus funciones y congela tus versiones
 
 .pull-left[
-- **Git + GitHub**: historial de cambios, colaboración y respaldo.
-- **renv**: congela las versiones de tus paquetes.
-- **`sessionInfo()`**: reporta tu entorno al final de cada análisis.
-- **`set.seed()`**: resultados aleatorios repetibles.
-- **Zenodo**: obtén un **DOI** para tu código y datos y hazlos citables.
+**Tu paquete**: funciones + documentación + pruebas, instalables con **una línea** (`usethis` + `devtools`).
+
+**Las versiones de lo que usas** importan tanto como tu código:
+
+- Una actualización puede **cambiar resultados**. Ej.: desde **R 3.6.0**, el mismo `set.seed()` da **otra muestra** con `sample()`.
+- **renv** guarda la versión exacta de cada paquete en `renv.lock`.
+- Fuera de R: **conda** o **Docker**.
 ]
 
 .pull-right[
@@ -560,24 +915,101 @@ renv::snapshot()
 renv::restore()
 
 # Al final del análisis
-set.seed(2026)
 sessionInfo()
 ```
+
+```json
+"DESeq2": {
+  "Package": "DESeq2",
+  "Version": "1.46.0",
+  "Source": "Bioconductor"
+}
+```
 ]
+
+.left[.footnote[.black[
+[renv](https://rstudio.github.io/renv/)
+]]]
+
+---
+
+## 7. Usa control de versiones: Git y GitHub
+
+.pull-left[
+- **Git** guarda el **historial** de cada cambio: quién, qué, cuándo y **por qué**.<br>Adiós a `analisis_final_v2_AHORASI.R`.
+- **GitHub / GitLab**: respaldo en la nube, colaboración (*issues*, *pull requests*) y sitio web con GitHub Pages.
+- **GitHub + Zenodo**: cada *release* obtiene un **DOI** citable.
+- Desde R: `usethis::use_git()` y `usethis::use_github()`.
+
+.content-box-blue[
+Escribe mensajes de *commit* para tu "yo" de seis meses: él **no contesta correos**.
+]
+]
+
+.pull-right[
+```bash
+# Una vez por proyecto
+git init
+
+# Cada vez que terminas un cambio con sentido
+git add scripts/02_limpieza.R
+git commit -m "Filtra genes sin anotación"
+git push
+
+# ¿Qué pasó y cuándo?
+git log --oneline
+```
+]
+
+---
+
+## 8. Ponle licencia: ¿qué permiten MIT, GPL-3 y CC BY?
+
+<table style="width:100%; font-size:0.75em;">
+  <tr><th></th><th>MIT</th><th>GPL-3</th><th>CC BY 4.0</th></tr>
+  <tr><th>¿Para qué?</th>
+      <td style="background:#d6ecf7;"><b>Software</b>: reutilización libre</td>
+      <td style="background:#fde9d4;"><b>Software</b> que debe <b>seguir siendo abierto</b></td>
+      <td style="background:#d9f2e6;"><b>Datos</b>, texto, figuras, presentaciones</td></tr>
+  <tr><th>Permite</th>
+      <td>Usar, copiar, modificar, distribuir y vender, <b>incluso con fines comerciales</b>, también dentro de software cerrado</td>
+      <td>Usar, copiar, modificar y distribuir, <b>incluso con fines comerciales</b></td>
+      <td>Compartir y adaptar con <b>cualquier fin</b>, incluso comercial</td></tr>
+  <tr><th>Pide</th>
+      <td>Conservar el <b>aviso de copyright</b> y la licencia</td>
+      <td>Que las obras derivadas que se distribuyan sean <b>GPL-3</b> y <b>publiquen su código</b></td>
+      <td><b>Atribución</b>: dar crédito, enlazar la licencia e indicar cambios</td></tr>
+  <tr><th>Garantía</th><td>Ninguna ("tal cual")</td><td>Ninguna</td><td>Ninguna</td></tr>
+  <tr><th>En R</th><td><code>use_mit_license()</code></td><td><code>use_gpl3_license()</code></td><td><code>use_ccby_license()</code></td></tr>
+</table>
+
+<br>
+
+.pull-left[.content-box-purple[
+**Sin licencia = todos los derechos reservados**: nadie puede reutilizar legalmente tu código, aunque esté público en GitHub.
+]]
+
+.pull-right[.content-box-blue[
+En **GeneExprLupusMx**: código con **MIT** y datos procesados en Zenodo con **CC BY 4.0**.
+]]
+
+.left[.footnote[.black[
+Funciones de `usethis`. [MIT](https://choosealicense.com/licenses/mit/) · [GPL-3](https://choosealicense.com/licenses/gpl-3.0/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)
+]]]
 
 ---
 
 ## Lista de verificación para tu siguiente proyecto `r fontawesome::fa("list-check")`
 
 .pull-left[
-- ☐ Proyecto organizado (`.Rproj` + carpetas)
-- ☐ `README.md` claro
-- ☐ Datos crudos intactos
-- ☐ Código comentado y con funciones documentadas
-- ☐ Reporte en R Markdown / Quarto
-- ☐ Repositorio en Git/GitHub
-- ☐ Entorno congelado (`renv`)
-- ☐ Licencia y DOI
+1. ☐ Proyecto organizado (`.Rproj` + carpetas + `README.md`), datos crudos intactos
+2. ☐ Todo en código, un script por tarea
+3. ☐ `run_all.R` que corre todo de punta a punta
+4. ☐ Funciones documentadas
+5. ☐ Reporte en R Markdown / Quarto
+6. ☐ Paquete (si aplica) y entorno congelado (`renv`)
+7. ☐ Repositorio en Git/GitHub
+8. ☐ Licencia (MIT / CC BY) y DOI
 ]
 
 .pull-right[
@@ -590,8 +1022,12 @@ knitr::include_graphics("figures/74f015a1-4d22-4b59-9fd0-69ca676d3f05_rw_3840.pn
 
 .center[
 .content-box-purple[
-No necesitas hacerlo todo hoy: **empieza por el README**.
+No necesitas hacerlo todo hoy: **elige un paso** y empieza por ahí.
 ]]
+
+.left[.footnote[.black[
+Basado en Karl Broman, [*initial steps toward reproducible research*](https://kbroman.org/steps2rr/).
+]]]
 
 ---
 
@@ -750,9 +1186,9 @@ Mi objetivo: fortalecer comunidades como **VieRnes de Bioinformática**, **R-Lad
 ## Mi paquete: **GeneExprLupusMx**
 
 .pull-left[
-Paquete de datos en R, **bilingüe** (español e inglés), con los perfiles de **RNA-seq** de monocitos, moDC y tolDC de **33 mujeres mexicanas** (10 controles y 23 con lupus; 99 muestras).
+Paquete de datos en R, **bilingüe** (español e inglés), con perfiles de **RNA-seq** de células de **mujeres mexicanas con y sin lupus**.
 
-**7 lecciones** reproducen, paso a paso, las figuras del artículo original.
+**Datos abiertos** en [Zenodo](https://doi.org/10.5281/zenodo.17742206) y artículo de **acceso abierto**, ambos con licencia **CC BY 4.0**.
 
 Pensado para **estudiantes y docentes** de bioinformática, inmunología y ciencias biomédicas.
 
@@ -773,9 +1209,9 @@ knitr::include_graphics("figures/GeneExprLupusMx_logo.png")
 ]
 ]
 
-.left[.footnote[.black[
-Hernández-Ledesma, Coss-Navarrete *et al.* (2026). [Gene expression profiling of dendritic cell tolerance dysfunction in women with systemic lupus erythematosus](https://doi.org/10.3389/fimmu.2026.1771959). *Front. Immunol.*
-]]]
+<div class="footnote" style="font-size:55%; line-height:1.4; bottom:0.6em; color:#000;">
+Hernández-Ledesma, Coss-Navarrete <i>et al.</i> (2026). <a href="https://doi.org/10.3389/fimmu.2026.1771959">Gene expression profiling of dendritic cell tolerance dysfunction in women with systemic lupus erythematosus</a>. <i>Front. Immunol.</i>; Datos: <a href="https://doi.org/10.5281/zenodo.17742206">Zenodo, doi:10.5281/zenodo.17742206</a>.
+</div>
 
 ---
 
@@ -912,7 +1348,7 @@ class: shiny-oscura
 
 .pull-left[
 .center[
-<a href="https://eveliacossnav.shinyapps.io/GeneExprLupusMx_shinyapp/"><img src="figures/portada.png" style="height:450px;" alt="Póster: ¡Explora la Shiny app GeneExprLupusMx!"></a>
+<a href="https://eveliacossnav.shinyapps.io/GeneExprLupusMx_shinyapp/"><img src="figures/portada.png" style="height:410px;" alt="Póster: ¡Explora la Shiny app GeneExprLupusMx!"></a>
 ]
 ]
 
@@ -971,80 +1407,8 @@ knitr::include_graphics("figures/chibi_reading.png")
 <br>
 
 .center[.content-box-blue[
-*«Tan abiertos como sea posible, tan cerrados como sea necesario»*: así aplicamos los **principios FAIR** sin descuidar a las participantes.
+De los datos a la licencia: así se ven los **pasos hacia la investigación reproducible** en un proyecto real.
 ]]
-
----
-
-class: center, middle
-
-`r fontawesome::fa("plane-arrival", height = "3em")`
-
-# ¡**useR! 2027** llega a **Chile**!
-
-### La conferencia internacional de R, por **primera vez en Sudamérica**
-
-#### 20–23 de julio de 2027 · Centro de Extensión UC · Santiago
-
-**Y además será la 10.ª edición de LatinR** `r fontawesome::fa("heart", fill = "#ff006e")`
-
----
-
-## useR! 2027 · Santiago de Chile
-
-.pull-left[
-- **Sede:** Centro de Extensión de la Pontificia Universidad Católica de Chile (UC), Av. Libertador Bernardo O'Higgins 390.
-- **Organiza:** Facultad de Matemáticas, UC.
-- Evento sin fines de lucro, organizado por voluntarios y con apoyo de la **R Foundation**.
-- useR! + LatinR juntos: la comunidad global de R **en nuestra región**.
-
-.center[
-[`r fontawesome::fa("globe", height = "2em")`](https://user2027.r-project.org/) [`r fontawesome::fa("linkedin", height = "2em")`](https://www.linkedin.com/company/user-conf) [`r fontawesome::fa("youtube", height = "2em")`](https://www.youtube.com/@useRConference_global)
-
-**user2027.r-project.org**
-]
-]
-
-.pull-right[
-<div style="display:flex; justify-content:center; margin-bottom:.3em;">
-  <div style="display:inline-flex; align-items:center; gap:.5em; border:4px solid #2165B6; border-radius:16px; padding:.15em .7em; background:#FFFFFF;">
-    <span style="font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:3em; color:#2165B6; line-height:1;">useR!</span>
-    <span style="font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:1.3em; color:#01002B; line-height:1.1; text-align:left;">2027<br>Santiago · Chile</span>
-  </div>
-</div>
-
-### Fechas clave `r fontawesome::fa("calendar")`
-
-| Fecha | |
-|---|---|
-| **15 dic 2026** | Abre convocatoria |
-| **30 ene 2027** | Cierra convocatoria |
-| Inicios mar 2027 | Notificación |
-| **15 mar 2027** | Abre registro |
-| 15 jun 2027 | Cierra registro |
-| **20–23 jul 2027** | ¡Conferencia! |
-]
-
----
-
-## ¿Cómo puedes participar?
-
-.pull-left[
-- **Envía una propuesta** (charla o póster): ¿hiciste un análisis reproducible, un paquete o un material de enseñanza? ¡Cuéntalo!
-- **Asiste** y conoce a quienes desarrollan las herramientas que usas.
-- **Súmate como voluntario/a**.
-- **Únete a una comunidad local**: R-Ladies, [useR Chile](https://www.meetup.com/useRchile/), VieRnes de Bioinformática, ISCB-RSG.
-]
-
-.pull-right[
-```{r, echo=FALSE, out.width='100%', fig.align='center'}
-knitr::include_graphics("figures/presenting_monster.png")
-```
-]
-
-.left[.footnote[.black[
-Imagen tomada de: [Allison Horst](https://allisonhorst.com/) 
-]]]
 
 ---
 
@@ -1061,6 +1425,31 @@ y aprende con quienes ya recorrieron el camino.
 
 > Si he visto más lejos es porque estoy sobre los hombros de gigantes 
 > — Isaac Newton.
+
+---
+
+## ¿Quieres aprender más? `r fontawesome::fa("seedling")`
+
+.pull-left[
+Busco **tesistas de licenciatura** con **ganas de aprender y crecer** en bioinformática y ciencia reproducible.
+
+- **No necesitas saber programar**: eso lo aprendemos juntos en los **VieRnes de Bioinformática**.
+- Lo que sí necesitas: **curiosidad** y **constancia**.
+
+.content-box-purple[
+`r fontawesome::fa("envelope")` ¡Escríbeme! [ecossnav@gmail.com](mailto:ecossnav@gmail.com)
+]
+]
+
+.pull-right[
+```{r, echo=FALSE, out.width='100%', fig.align='center'}
+knitr::include_graphics("figures/webeliveinyou.png")
+```
+]
+
+.left[.footnote[.black[
+Imagen tomada de: [Allison Horst](https://allisonhorst.com/)
+]]]
 
 ---
 

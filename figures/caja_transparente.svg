@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" font-family="Work Sans, Helvetica, Arial, sans-serif">
+  <!-- Ilustración original: caja de cristal que deja ver el proceso (datos → código → resultado) -->
+
+  <!-- Sombra -->
+  <ellipse cx="200" cy="318" rx="185" ry="14" fill="#01002B" opacity="0.08"/>
+
+  <!-- Caja de cristal: caras superior y lateral -->
+  <polygon points="20,80 64,40 404,40 360,80" fill="#D6ECF7" stroke="#1381B0" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="360,80 404,40 404,268 360,308" fill="#C3E2F2" stroke="#1381B0" stroke-width="4" stroke-linejoin="round"/>
+
+  <rect x="20" y="80" width="340" height="228" rx="4" fill="#F1F8FC"/>
+
+  <!-- Contenido -->
+  <!-- 1. Datos: tabla -->
+  <rect x="40" y="135" width="86" height="80" rx="6" fill="#fff" stroke="#01002B" stroke-width="3"/>
+  <rect x="40" y="135" width="86" height="20" rx="6" fill="#38A88E"/>
+  <rect x="40" y="148" width="86" height="7" fill="#38A88E"/>
+  <g stroke="#01002B" stroke-width="1.5" opacity="0.5">
+    <line x1="40" y1="175" x2="126" y2="175"/><line x1="40" y1="195" x2="126" y2="195"/>
+    <line x1="69" y1="155" x2="69" y2="215"/><line x1="98" y1="155" x2="98" y2="215"/>
+  </g>
+
+  <!-- flecha -->
+  <path d="M134 175 L160 175" stroke="#01002B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <path d="M158 166 L170 175 L158 184" fill="none" stroke="#01002B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 2. Código: ventana -->
+  <rect x="176" y="135" width="92" height="80" rx="6" fill="#fff" stroke="#01002B" stroke-width="3"/>
+  <rect x="176" y="135" width="92" height="18" rx="6" fill="#8338ec"/>
+  <rect x="176" y="146" width="92" height="7" fill="#8338ec"/>
+  <circle cx="187" cy="144" r="3" fill="#fff"/><circle cx="197" cy="144" r="3" fill="#fff"/><circle cx="207" cy="144" r="3" fill="#fff"/>
+  <g stroke-width="5" stroke-linecap="round">
+    <line x1="186" y1="166" x2="222" y2="166" stroke="#ff006e"/>
+    <line x1="196" y1="180" x2="250" y2="180" stroke="#1381B0"/>
+    <line x1="196" y1="194" x2="236" y2="194" stroke="#38A88E"/>
+    <line x1="186" y1="206" x2="212" y2="206" stroke="#FF961C"/>
+  </g>
+
+  <!-- flecha -->
+  <path d="M274 175 L288 175" stroke="#01002B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <path d="M286 166 L298 175 L286 184" fill="none" stroke="#01002B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3. Resultado: gráfica -->
+  <rect x="314" y="135" width="36" height="80" rx="0" fill="none"/>
+  <line x1="304" y1="135" x2="304" y2="215" stroke="#01002B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="304" y1="215" x2="338" y2="215" stroke="#01002B" stroke-width="3" stroke-linecap="round"/>
+  <rect x="310" y="185" width="7" height="28" fill="#FF961C"/>
+  <rect x="320" y="165" width="7" height="48" fill="#fb5607"/>
+  <rect x="330" y="148" width="7" height="65" fill="#CB6CE6"/>
+
+  <!-- Etiquetas -->
+  <g font-size="15" font-weight="600" fill="#01002B" text-anchor="middle">
+    <text x="83" y="240">Datos</text>
+    <text x="222" y="240">Código</text>
+    <text x="318" y="240">Resultado</text>
+  </g>
+
+  <!-- Cara frontal de cristal (encima del contenido) -->
+  <rect x="20" y="80" width="340" height="228" rx="4" fill="none" stroke="#1381B0" stroke-width="4"/>
+  <!-- Reflejos -->
+  <g stroke="#fff" stroke-linecap="round" opacity="0.9">
+    <line x1="38" y1="118" x2="70" y2="94" stroke-width="7"/>
+    <line x1="38" y1="138" x2="58" y2="123" stroke-width="5"/>
+    <line x1="374" y1="92" x2="392" y2="76" stroke-width="5"/>
+  </g>
+
+  <!-- Lupa -->
+  <line x1="398" y1="320" x2="428" y2="350" stroke="#01002B" stroke-width="20" stroke-linecap="round"/>
+  <line x1="398" y1="320" x2="428" y2="350" stroke="#CB6CE6" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="370" cy="292" r="40" fill="#fff" fill-opacity="0.35" stroke="#01002B" stroke-width="9"/>
+  <path d="M346 278 A26 26 0 0 1 364 263" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Destellos -->
+  <g fill="#FF961C">
+    <path d="M30 22 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z"/>
+    <path d="M418 110 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 Z"/>
+  </g>
+</svg>

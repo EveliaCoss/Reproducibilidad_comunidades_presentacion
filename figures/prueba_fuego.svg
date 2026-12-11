@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Ilustración original: monstruito con escoba frente al fuego (prueba de fuego) -->
+  <defs>
+    <filter id="pelo" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="12"/>
+    </filter>
+  </defs>
+
+  <!-- Fuego -->
+  <path d="M200 18 C232 70 300 88 298 160 C322 128 330 104 326 82 C368 130 380 196 352 262 C340 292 318 312 296 322 L104 322 C78 310 54 286 46 252 C34 196 52 150 78 122 C80 150 92 168 104 176 C98 120 128 70 170 52 C166 84 176 104 196 116 C190 84 192 48 200 18 Z" fill="#FFD166"/>
+  <path d="M206 84 C226 122 276 140 272 196 C290 178 298 160 296 144 C324 180 330 230 310 268 C298 292 280 308 262 316 L136 316 C112 306 92 284 86 256 C78 218 92 190 110 172 C114 196 124 208 136 214 C134 170 156 132 186 118 C184 142 190 158 204 168 C198 140 198 110 206 84 Z" fill="#FF961C"/>
+  <path d="M204 158 C214 182 244 194 242 228 C254 218 258 206 258 196 C274 222 274 254 260 276 C250 292 236 302 222 306 L170 306 C152 300 138 286 134 266 C130 244 138 228 150 218 C152 234 158 242 168 246 C168 214 180 192 198 184 C196 200 198 210 206 216 C202 196 200 176 204 158 Z" fill="#fb5607" opacity="0.85"/>
+
+  <!-- Escoba (detrás de la mano derecha) -->
+  <line x1="318" y1="150" x2="350" y2="62" stroke="#8B5A2B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M338 53 L366 63 L397 21 L341 1 Z" fill="#E9C46A" stroke="#B07D2B" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#B07D2B" stroke-width="2" stroke-linecap="round">
+    <line x1="345" y1="56" x2="352" y2="7"/>
+    <line x1="352" y1="58" x2="366" y2="11"/>
+    <line x1="359" y1="61" x2="381" y2="16"/>
+  </g>
+  <line x1="336" y1="56" x2="368" y2="67" stroke="#6B3E1E" stroke-width="7" stroke-linecap="round"/>
+  <!-- Brazos -->
+  <g filter="url(#pelo)" fill="#9B6BD6">
+    <path d="M128 300 C110 268 84 240 62 222 C54 216 48 224 54 232 C70 252 92 282 108 312 Z"/>
+    <ellipse cx="56" cy="222" rx="18" ry="14"/>
+    <path d="M272 300 C292 262 304 210 312 168 C314 158 326 158 326 170 C324 212 312 268 294 312 Z"/>
+    <ellipse cx="320" cy="160" rx="16" ry="18"/>
+  </g>
+
+  <!-- Cuerpo -->
+  <path filter="url(#pelo)" d="M100 390 C96 330 104 268 140 238 C164 218 236 218 260 238 C296 268 304 330 300 390 Z" fill="#9B6BD6"/>
+
+  <!-- Ojos con párpados a media asta: determinado -->
+  <defs>
+    <clipPath id="ojoI"><circle cx="172" cy="262" r="26"/></clipPath>
+    <clipPath id="ojoD"><circle cx="230" cy="262" r="26"/></clipPath>
+  </defs>
+  <circle cx="172" cy="262" r="26" fill="#fff"/>
+  <circle cx="230" cy="262" r="26" fill="#fff"/>
+  <circle cx="178" cy="271" r="12" fill="#01002B"/>
+  <circle cx="224" cy="271" r="12" fill="#01002B"/>
+  <circle cx="182" cy="267" r="4" fill="#fff"/>
+  <circle cx="228" cy="267" r="4" fill="#fff"/>
+  <polygon points="140,220 206,220 206,265 140,249" fill="#9B6BD6" clip-path="url(#ojoI)"/>
+  <polygon points="196,220 262,220 262,249 196,265" fill="#9B6BD6" clip-path="url(#ojoD)"/>
+  <line x1="146" y1="250" x2="198" y2="263" stroke="#01002B" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="204" y1="263" x2="256" y2="250" stroke="#01002B" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="172" cy="262" r="26" fill="none" stroke="#01002B" stroke-width="4"/>
+  <circle cx="230" cy="262" r="26" fill="none" stroke="#01002B" stroke-width="4"/>
+
+  <!-- Cejas fruncidas -->
+  <path d="M144 220 L194 238" stroke="#01002B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M208 238 L258 220" stroke="#01002B" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Sonrisa de lado -->
+  <path d="M178 312 C196 322 216 320 234 302" stroke="#01002B" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M230 296 C234 300 238 304 238 310" stroke="#01002B" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
